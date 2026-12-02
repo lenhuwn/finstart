@@ -11,7 +11,7 @@
      2. Danh sách trang (đổi tên file chỉ cần sửa ở đây)
      3. Header + Footer
      4. Sidebar + Topbar
-     5. UI dùng chung: toast, modal, confirm
+     5. UI dùng chung: toast, modal, confirm, phân quyền Pro
      6. Khởi chạy
    ===================================================================== */
 (function () {
@@ -151,12 +151,19 @@
     function renderSidebar(me) {
         const el = document.getElementById('sidebar');
         if (!el) return;
+        const plan = me.plan || 'free';
+        const planBadge = plan === 'expert'
+            ? '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#121826;color:#C9F9E7;">★ CHUYÊN SÂU</span>'
+            : plan === 'pro'
+            ? '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#006C49;color:#ffffff;">★ FINSTART PRO</span>'
+            : '<span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:#e5e7eb;color:#4b5563;">Gói Free</span>';
+
         el.className = 'sidebar';
         el.innerHTML =
             FS.logo(P.home) +
             '<a class="profile-card" href="' + P.settings + '">' +
             '<span class="avatar avatar-lg">' + initial(me.name) + '</span>' +
-            '<span><strong>' + FS.escape(me.name) + '</strong><small>' + FS.escape(me.school || 'Sinh viên') + '</small></span>' +
+            '<span><strong>' + FS.escape(me.name) + '</strong><small>' + FS.escape(me.school || 'Sinh viên') + '</small>' + planBadge + '</span>' +
             '<img class="verified" src="' + FS.asset('icons/tick.svg') + '" alt="Đã xác thực"></a>' +
             '<button class="btn btn-primary btn-block" type="button" data-action="quick-add">' + FS.icon('plus') + ' Thêm ghi chép mới</button>' +
             '<nav class="sidebar-nav" aria-label="Điều hướng bảng điều khiển">' +
@@ -164,6 +171,7 @@
             APP_NAV.map(n => '<a href="' + n.href + '"' + (n.id === PAGE ? ' class="active" aria-current="page"' : '') + '>' + FS.icon(n.icon) + n.label + '</a>').join('') +
             '</nav>' +
             '<nav class="sidebar-nav sidebar-bottom" aria-label="Tài khoản">' +
+            (plan === 'free' ? '<a href="' + P.products + '" style="color:#006C49;font-weight:700;">' + FS.icon('piggy') + 'Nâng cấp Pro</a>' : '') +
             '<a href="' + P.settings + '"' + (PAGE === 'settings' ? ' class="active"' : '') + '>' + FS.icon('settings') + 'Cài đặt</a>' +
             '<a href="#" class="logout" data-action="logout">' + FS.icon('logout') + (me.guest ? 'Thoát chế độ khách' : 'Đăng xuất') + '</a>' +
             '</nav>';
@@ -273,6 +281,17 @@
                 }
             });
         });
+    };
+
+    // Kiểm tra quyền Pro trước khi mở tính năng nâng cao
+    FS.requirePro = async function (featureName) {
+        if (FS.isPro && FS.isPro()) return true;
+        const ok = await FS.confirm(
+            (featureName || 'Tính năng này') + ' chỉ dành cho gói FinStart PRO trở lên. Bạn có muốn chuyển sang trang Sản phẩm để nâng cấp ngay không?',
+            'Nâng cấp Pro'
+        );
+        if (ok) location.href = P.products;
+        return false;
     };
 
     // Thông báo trong topbar – tính từ dữ liệu thật của người dùng

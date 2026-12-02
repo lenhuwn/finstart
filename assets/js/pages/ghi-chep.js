@@ -13,6 +13,14 @@
 
     function accName(d, id) { return (d.accounts.find(a => a.id === id) || {}).name || '—'; }
 
+    // Gắn nhãn khóa PRO lên nút nâng cao nếu đang ở gói Free
+    if (FS.isPro && !FS.isPro()) {
+        ['bulkBtn', 'exportBtn'].forEach(id => {
+            const btn = $(id);
+            if (btn) btn.insertAdjacentHTML('beforeend', ' <span style="font-size:11px;opacity:.85;">🔒 PRO</span>');
+        });
+    }
+
     /* ---------- 1. Thống kê ---------- */
     function renderStats() {
         const list = FS.db.byMonth(FS.fmt.today().slice(0, 7));
@@ -89,7 +97,8 @@
     });
 
     $('addBtn').addEventListener('click', () => FS.openTxModal());
-    $('exportBtn').addEventListener('click', () => {
+    $('exportBtn').addEventListener('click', async () => {
+        if (FS.requirePro && !(await FS.requirePro('Xuất báo cáo Excel'))) return;
         if (!filtered.length) { FS.toast('Không có dữ liệu để xuất.', 'error'); return; }
         FS.exportExcel(filtered, 'finstart-ghi-chep-' + FS.fmt.today());
         FS.toast('Đã xuất ' + filtered.length + ' giao dịch ra Excel.', 'success');
@@ -113,7 +122,8 @@
         row.querySelector('button').addEventListener('click', () => row.remove());
         $('bulkRows').appendChild(row);
     }
-    $('bulkBtn').addEventListener('click', () => {
+    $('bulkBtn').addEventListener('click', async () => {
+        if (FS.requirePro && !(await FS.requirePro('Ghi chép hàng loạt'))) return;
         $('bulkRows').innerHTML = '';
         for (let i = 0; i < 4; i++) bulkRow();
         FS.openModal('bulkModal');
@@ -132,7 +142,12 @@
         });
         if (bad) { FS.toast('Có ' + bad + ' dòng số tiền không hợp lệ.', 'error'); return; }
         if (!list.length) { FS.toast('Chưa nhập giao dịch nào.', 'error'); return; }
-        FS.db.saveMany(list);
+        try {
+            FS.db.saveMany(list);
+        } catch (err) {
+            FS.toast(err.message, 'error');
+            return;
+        }
         FS.closeModal('bulkModal');
         FS.toast('Đã lưu ' + list.length + ' giao dịch.', 'success');
     });

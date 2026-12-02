@@ -145,6 +145,33 @@
     FS.escape = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     /* ========== 3. ĐĂNG KÝ / ĐĂNG NHẬP ========== */
+    FS.PLAN_LABELS = {
+        free: 'Sinh viên Khởi đầu (Free)',
+        pro: 'FinStart PRO',
+        expert: 'Gói Chuyên sâu (Mentor AI)'
+    };
+    FS.currentPlan = function () {
+        const me = FS.auth.current();
+        return (me && me.plan) || 'free';
+    };
+    FS.isPro = function () {
+        const p = FS.currentPlan();
+        return p === 'pro' || p === 'expert';
+    };
+    FS.isExpert = function () {
+        return FS.currentPlan() === 'expert';
+    };
+
+    function consumePendingPlan() {
+        try {
+            const p = window.sessionStorage.getItem('fs_pending_plan');
+            if (p && ['free', 'pro', 'expert'].includes(p)) {
+                window.sessionStorage.removeItem('fs_pending_plan');
+                return p;
+            }
+        } catch (e) { /* bỏ qua */ }
+        return null;
+    }
     FS.auth = {
         users() { return read(KEY_USERS, []); },
 
@@ -153,6 +180,7 @@
             const users = this.users();
             if (users.some(u => u.email === email)) throw new Error('Email này đã được đăng ký. Hãy đăng nhập.');
             const salt = FS.uid();
+            const pendingPlan = consumePendingPlan();
             const user = {
                 id: FS.uid(),
                 name: String(name).trim(),
@@ -160,7 +188,7 @@
                 school: String(school || '').trim(),
                 salt,
                 passHash: await hashPassword(password, salt),
-                plan: 'free',
+                plan: pendingPlan || 'free',
                 createdAt: new Date().toISOString()
             };
             users.push(user);
@@ -176,9 +204,12 @@
             if (!user) throw new Error('Không tìm thấy tài khoản với email này.');
             if ((await hashPassword(password, user.salt)) !== user.passHash) throw new Error('Mật khẩu không đúng.');
             this._startSession(user.id, remember);
+            const pendingPlan = consumePendingPlan();
+            if (pendingPlan && pendingPlan !== 'free') {
+                return this.updateProfile({ plan: pendingPlan });
+            }
             return user;
         },
-
         _startSession(userId, remember) {
             const s = { userId, at: Date.now() };
             this.logout();
@@ -187,11 +218,19 @@
 
         /* ----- CHẾ ĐỘ KHÁCH: dùng thử mọi tính năng, KHÔNG lưu lâu dài -----
            Dữ liệu mẫu nằm trong bộ nhớ của tab, đóng tab là mất. */
-        startGuest() {
-            this.logout();
-            write(dataKey(GUEST_ID), buildSampleData(), SESSION);
-            write(KEY_SESSION, { userId: GUEST_ID, guest: true, name: 'Khách', school: 'Chế độ dùng thử', plan: 'free', at: Date.now() }, SESSION);
-        },
+       startGuest() {
+    this.logout();
+    const pendingPlan = consumePendingPlan();
+    write(dataKey(GUEST_ID), buildSampleData(), SESSION);
+    write(KEY_SESSION, {
+        userId: GUEST_ID,
+        guest: true,
+        name: 'Khách',
+        school: 'Chế độ dùng thử',
+        plan: pendingPlan || 'free',
+        at: Date.now()
+    }, SESSION);
+},
         isGuest() { const me = this.current(); return !!(me && me.guest); },
 
         logout() {
@@ -301,6 +340,9 @@
         saveAccount(acc) {
             const d = this.load();
             if (!acc.id) delete acc.id;
+            if (!acc.id && !FS.isPro() && d.accounts.length >= 3) {
+                throw new Error('Gói Free chỉ tạo tối đa 3 ví/tài khoản. Nâng cấp lên FinStart PRO để tạo không giới hạn!');
+            }
             if (acc.id) d.accounts = d.accounts.map(a => (a.id === acc.id ? Object.assign({}, a, acc) : a));
             else d.accounts.push(Object.assign({ id: FS.uid(), status: 'Đang hoạt động', inReport: true }, acc));
             this.save(d);
@@ -325,11 +367,21 @@
             const d = this.load();
             tx.amount = Math.abs(Math.round(Number(tx.amount) || 0));
             if (!tx.id) delete tx.id;
+            if (!tx.id && !FS.isPro()) {
+                const ym = (tx.date || FS.fmt.today()).slice(0, 7);
+                const countInMonth = d.transactions.filter(t => (t.date || '').slice(0, 7) === ym).length;
+                if (countInMonth >= 30) {
+                    throw new Error('Gói Free giới hạn 30 giao dịch/tháng. Nâng cấp FinStart PRO để ghi chép không giới hạn!');
+                }
+            }
             if (tx.id) d.transactions = d.transactions.map(t => (t.id === tx.id ? Object.assign({}, t, tx) : t));
             else d.transactions.push(Object.assign({ id: FS.uid(), time: FS.fmt.now(), createdAt: Date.now() }, tx));
             this.save(d);
         },
         saveMany(list) {
+            if (!FS.isPro()) {
+                throw new Error('Tính năng Ghi chép hàng loạt chỉ dành cho gói FinStart PRO trở lên!');
+            }
             const d = this.load();
             list.forEach(tx => d.transactions.push(Object.assign({ id: FS.uid(), time: FS.fmt.now(), createdAt: Date.now() }, tx, { amount: Math.abs(Math.round(tx.amount)) })));
             this.save(d);
@@ -429,6 +481,33 @@
     };
 
     /* ========== 6. XUẤT DỮ LIỆU ========== */
+    function requireProExport() {
+        if (FS.isPro()) return true;
+        const msg = 'Tính năng xuất báo cáo CSV/Excel chỉ dành cho gói FinStart PRO trở lên!';
+        if (typeof FS.toast === 'function') FS.toast(msg, 'error');
+        else alert(msg);
+        return false;
+    }
+
+    FS.exportCSV = function (list, filename) {
+        if (!requireProExport()) return;
+        const rows = txRows(list);
+        const head = Object.keys(rows[0] || { 'Ngày': '', 'Giờ': '', 'Loại': '', 'Hạng mục': '', 'Tài khoản': '', 'Diễn giải': '', 'Số tiền (VND)': '' });
+        const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
+        const csv = [head.map(esc).join(',')].concat(rows.map(r => head.map(h => esc(r[h])).join(','))).join('\r\n');
+        download('\uFEFF' + csv, (filename || 'finstart-giao-dich') + '.csv', 'text/csv;charset=utf-8');
+    };
+// Excel đọc được bảng HTML lưu dưới đuôi .xls
+    FS.exportExcel = function (list, filename) {
+        if (!requireProExport()) return;
+        const rows = txRows(list);
+        const head = rows.length ? Object.keys(rows[0]) : ['Ngày', 'Giờ', 'Loại', 'Hạng mục', 'Tài khoản', 'Diễn giải', 'Số tiền (VND)'];
+        const html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1">' +
+            '<tr>' + head.map(h => '<th style="background:#006c49;color:#fff">' + FS.escape(h) + '</th>').join('') + '</tr>' +
+            rows.map(r => '<tr>' + head.map(h => '<td>' + FS.escape(r[h]) + '</td>').join('') + '</tr>').join('') +
+            '</table></body></html>';
+        download(html, (filename || 'finstart-giao-dich') + '.xls', 'application/vnd.ms-excel;charset=utf-8');
+    };
     function download(content, filename, mime) {
         const blob = new Blob([content], { type: mime });
         const a = document.createElement('a');
@@ -453,23 +532,5 @@
             'Số tiền (VND)': t.type === 'chi' ? -t.amount : t.amount
         }));
     }
-
-    FS.exportCSV = function (list, filename) {
-        const rows = txRows(list);
-        const head = Object.keys(rows[0] || { 'Ngày': '', 'Giờ': '', 'Loại': '', 'Hạng mục': '', 'Tài khoản': '', 'Diễn giải': '', 'Số tiền (VND)': '' });
-        const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
-        const csv = [head.map(esc).join(',')].concat(rows.map(r => head.map(h => esc(r[h])).join(','))).join('\r\n');
-        download('﻿' + csv, (filename || 'finstart-giao-dich') + '.csv', 'text/csv;charset=utf-8');
-    };
-
-    // Excel đọc được bảng HTML lưu dưới đuôi .xls
-    FS.exportExcel = function (list, filename) {
-        const rows = txRows(list);
-        const head = rows.length ? Object.keys(rows[0]) : ['Ngày', 'Giờ', 'Loại', 'Hạng mục', 'Tài khoản', 'Diễn giải', 'Số tiền (VND)'];
-        const html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1">' +
-            '<tr>' + head.map(h => '<th style="background:#006c49;color:#fff">' + FS.escape(h) + '</th>').join('') + '</tr>' +
-            rows.map(r => '<tr>' + head.map(h => '<td>' + FS.escape(r[h]) + '</td>').join('') + '</tr>').join('') +
-            '</table></body></html>';
-        download(html, (filename || 'finstart-giao-dich') + '.xls', 'application/vnd.ms-excel;charset=utf-8');
-    };
+   
 })();
