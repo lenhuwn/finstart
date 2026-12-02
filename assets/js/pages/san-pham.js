@@ -37,10 +37,13 @@
 
     document.querySelectorAll('[data-plan]').forEach(btn => {
         btn.addEventListener('click', e => {
-            if (!me) return; // chưa đăng nhập → đi tới trang Đăng ký như bình thường
-            e.preventDefault();
             chosen = btn.dataset.plan;
-            // Gói hiện tại: không mở popup, cũng không chuyển trang
+            if (!me) {
+                // Lưu gói đã chọn để tự kích hoạt ngay sau khi đăng ký/đăng nhập xong
+                try { window.sessionStorage.setItem('fs_pending_plan', chosen); } catch (err) {}
+                return;
+            }
+            e.preventDefault();
             if (chosen === (me.plan || 'free')) return;
             document.getElementById('planText').textContent =
                 'Chuyển sang gói "' + PLANS[chosen] + '". Đây là bản demo của đồ án nên không phát sinh thanh toán thật.';
