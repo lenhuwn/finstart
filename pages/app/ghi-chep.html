@@ -66,13 +66,14 @@
                         <button class="btn btn-outline" id="clearBtn" type="button">Xóa lọc</button>
                         <button class="btn btn-outline" id="exportBtn" type="button">⤓ Xuất báo cáo</button>
                     </div>
-                    <div class="table-wrap">
+                    <div class="table-wrap" id="tableWrap">
                         <table class="table">
                             <thead><tr><th>Thời gian</th><th>Hạng mục</th><th>Tài khoản</th><th>Diễn giải</th><th class="num">Số tiền</th><th class="actions">Thao tác</th></tr></thead>
                             <tbody id="rows"></tbody>
                         </table>
                     </div>
-                    <div class="empty-state" id="empty" hidden><strong>Chưa có ghi chép phù hợp</strong>Nhấn "Thêm ghi chép" để bắt đầu.</div>
+                    <!-- Nội dung trạng thái trống do ghi-chep.js điền (chưa có ghi chép / không khớp bộ lọc) -->
+                    <div class="empty-state" id="empty" hidden></div>
                     <footer class="table-footer">
                         <span id="pageInfo"></span>
                         <div class="pagination" id="pager"></div>
@@ -88,6 +89,7 @@
             <button type="button" class="icon-btn modal-close" data-close aria-label="Đóng">✕</button>
             <h2>Ghi chép hàng loạt</h2>
             <p>Nhập nhiều giao dịch cùng lúc. Dòng để trống số tiền sẽ được bỏ qua.</p>
+            <p class="hint inline-hint" id="bulkNoAcc" hidden></p>
             <div class="bulk-head"><span>Loại</span><span>Số tiền</span><span>Hạng mục</span><span>Tài khoản</span><span>Ngày</span><span>Ghi chú</span><span></span></div>
             <div id="bulkRows"></div>
             <button type="button" class="btn btn-ghost btn-sm mt-8" id="bulkAddRow">＋ Thêm dòng</button>
@@ -98,9 +100,9 @@
         </form>
     </div>
 
-    <script src="../../assets/js/store.js"></script>
-    <script src="../../assets/js/layout.js"></script>
-    <script src="../../assets/js/tx-form.js"></script>
-    <script src="../../assets/js/pages/ghi-chep.js"></script>
+    <script type="module" src="../../assets/js/store.js"></script>
+    <script type="module" src="../../assets/js/layout.js"></script>
+    <script type="module" src="../../assets/js/tx-form.js"></script>
+    <script type="module" src="../../assets/js/pages/ghi-chep.js"></script>
 </body>
 </html>
