@@ -38,31 +38,6 @@
                     </div>
                 </section>
 
-                <!-- ========== 1B. THÔNG BÁO DỮ LIỆU MẪU (tài khoản tạo ở phiên bản cũ) ========== -->
-                <section class="notice-bar" id="sampleNotice" role="status" hidden>
-                    <div>
-                        <strong>Tài khoản đang chứa dữ liệu mẫu</strong>
-                        <p>Các ví và giao dịch hiện có là dữ liệu mẫu để làm quen, không phải của bạn. Xóa đi để bắt đầu ghi chép thật từ con số 0.</p>
-                    </div>
-                    <div class="notice-actions">
-                        <button class="btn btn-outline btn-sm" type="button" id="keepSampleBtn">Giữ lại</button>
-                        <button class="btn btn-dark btn-sm" type="button" id="clearSampleBtn">Xóa dữ liệu mẫu</button>
-                    </div>
-                </section>
-
-                <!-- ========== 1C. BẮT ĐẦU VỚI FINSTART (người dùng mới – chưa có dữ liệu) ========== -->
-                <section class="card onboarding" id="onboarding" aria-labelledby="onbTitle" hidden>
-                    <div class="card-header">
-                        <div>
-                            <h3 id="onbTitle">Bắt đầu với FinStart</h3>
-                            <p class="text-muted">Tài khoản của bạn đang trống – hoàn thành 3 bước để FinStart tính toán giúp bạn.</p>
-                        </div>
-                        <span class="badge badge-green" id="onbProgress">0/3</span>
-                    </div>
-                    <ol class="onb-steps" id="onbSteps"></ol>
-                    <button class="btn btn-ghost btn-sm onb-hide" type="button" id="onbHide">Ẩn hướng dẫn</button>
-                </section>
-
                 <!-- ========== 2. BA THẺ TÓM TẮT ========== -->
                 <section class="stats">
                     <article class="card stat-card">
@@ -83,14 +58,88 @@
                     </article>
                 </section>
 
-                <!-- ========== 3. GHI CHÉP NHANH + PHÂN BỔ 50/30/20 ========== -->
+                <!-- ========== 3. TRỢ LÝ MENTOR AI 1-1 (GÓI CHUYÊN SÂU) ========== -->
+                <section class="card" id="mentorAiSection" style="margin-bottom:24px;border:1px solid #d1fae5;background:linear-gradient(135deg,#ffffff 0%,#f3fbf7 100%);">
+                    <div class="card-header">
+                        <div>
+                            <h3 style="display:flex;align-items:center;gap:8px;">🤖 Mentor AI &amp; Kiến tạo tương lai <span class="badge" id="mentorBadge" style="background:#121826;color:#C9F9E7;">Gói Chuyên sâu</span></h3>
+                            <p class="text-muted" style="margin-top:4px;">Phân tích sức khỏe tài chính cá nhân hóa 1-1 và mô phỏng tích lũy đầu tư vi mô từ dữ liệu thật của bạn.</p>
+                        </div>
+                        <span class="badge badge-green" id="mentorScoreBadge" hidden>Điểm tài chính: —/100</span>
+                    </div>
+
+                    <!-- Giao diện KHI BỊ KHÓA (Free / Pro) -->
+                    <div id="mentorLockedBox" style="padding:20px;border-radius:14px;background:#f8fafc;border:1px dashed #cbd5e1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+                        <div style="max-width:640px;">
+                            <strong style="display:block;font-size:15px;color:#121826;margin-bottom:6px;">🔒 Tính năng độc quyền của Gói Chuyên sâu (79.200 đ/tháng)</strong>
+                            <p class="text-muted" style="font-size:14px;margin:0;">Nâng cấp để mở khóa cố vấn tài chính AI 1-1: chấm điểm sức khỏe dòng tiền tháng, hỏi đáp trước khi mua sắm lớn và lộ trình đầu tư vi mô tự động lãi suất 5,8%/năm.</p>
+                        </div>
+                        <a class="btn btn-dark" href="../san-pham.html">Mở khóa Gói Chuyên sâu →</a>
+                    </div>
+
+                    <!-- Giao diện KHI ĐÃ MỞ KHÓA (Expert) -->
+                    <div id="mentorUnlockedBox" hidden>
+                        <div class="widgets" style="margin-top:12px;">
+                            <!-- Cột trái: Chấm điểm & Hỏi đáp quyết định chi tiêu -->
+                            <div style="background:#ffffff;padding:20px;border-radius:14px;border:1px solid #e5e7eb;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                    <strong style="font-size:15px;">1. Chẩn đoán sức khỏe tài chính tháng</strong>
+                                    <span class="badge badge-green" id="mentorRank">Tốt</span>
+                                </div>
+                                <p id="mentorSummary" style="font-size:14px;color:#374151;line-height:1.6;margin-bottom:16px;"></p>
+
+                                <div style="border-top:1px solid #f1f5f9;padding-top:14px;">
+                                    <strong style="display:block;font-size:14px;margin-bottom:8px;">💬 Hỏi Mentor AI: "Có nên chi khoản này không?"</strong>
+                                    <form id="mentorAskForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+                                        <input class="input" id="mentorItem" placeholder="Món định mua (vd: Tai nghe)" style="flex:1.2;min-width:140px;">
+                                        <input class="input" id="mentorAmount" inputmode="decimal" placeholder="Số tiền (vd: 500k)" style="flex:1;min-width:120px;">
+                                        <button type="submit" class="btn btn-primary btn-sm">Phân tích</button>
+                                    </form>
+                                    <div id="mentorAdviceResult" class="alert-box success" style="margin-top:12px;" hidden></div>
+                                </div>
+                            </div>
+
+                            <!-- Cột phải: Lộ trình đầu tư vi mô an toàn -->
+                            <div style="background:#121826;color:#ffffff;padding:20px;border-radius:14px;">
+                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                                    <strong style="font-size:15px;color:#ffffff;">2. Lộ trình đầu tư vi mô sinh viên</strong>
+                                    <span class="badge" style="background:#006C49;color:#C9F9E7;">Lãi dự kiến 5,8%/năm</span>
+                                </div>
+                                <p style="font-size:13px;color:#9ca3af;margin-bottom:14px;">Tự động trích phần tiền nhàn rỗi mỗi tháng vào quỹ trái phiếu linh hoạt an toàn.</p>
+
+                                <div class="form-group" style="margin-bottom:14px;">
+                                    <label for="investMonthly" style="color:#d1d5db;font-size:13px;">Mức trích đầu tư mỗi tháng (VNĐ)</label>
+                                    <input class="input" id="investMonthly" inputmode="decimal" style="background:#1f2937;border-color:#374151;color:#ffffff;">
+                                </div>
+
+                                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:12px;">
+                                    <div style="background:#1f2937;padding:12px 8px;border-radius:10px;">
+                                        <small style="display:block;color:#9ca3af;font-size:11px;">Sau 6 tháng</small>
+                                        <strong id="inv6m" style="font-size:14px;color:#C9F9E7;">0 đ</strong>
+                                    </div>
+                                    <div style="background:#1f2937;padding:12px 8px;border-radius:10px;">
+                                        <small style="display:block;color:#9ca3af;font-size:11px;">Sau 1 năm</small>
+                                        <strong id="inv12m" style="font-size:14px;color:#34d399;">0 đ</strong>
+                                    </div>
+                                    <div style="background:#1f2937;padding:12px 8px;border-radius:10px;">
+                                        <small style="display:block;color:#9ca3af;font-size:11px;">Ra trường (3 năm)</small>
+                                        <strong id="inv36m" style="font-size:14px;color:#6ee7b7;">0 đ</strong>
+                                    </div>
+                                </div>
+                                <p id="invNote" style="font-size:12px;color:#9ca3af;margin-top:12px;margin-bottom:0;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== 4. GHI CHÉP NHANH + PHÂN BỔ 50/30/20 ========== -->
                 <section class="widgets">
                     <div class="card">
                         <div class="card-header"><h3>Ghi chép mới</h3><span class="badge">Thao tác nhanh</span></div>
                         <form id="quickForm" novalidate>
                             <div class="segmented" id="quickType" role="radiogroup" aria-label="Loại giao dịch">
-                                <button type="button" data-value="chi" class="active" role="radio" aria-checked="true">Khoản chi</button>
-                                <button type="button" data-value="thu" role="radio" aria-checked="false">Khoản thu</button>
+                                <button type="button" data-value="chi" class="active">Khoản chi</button>
+                                <button type="button" data-value="thu">Khoản thu</button>
                             </div>
                             <div class="form-group mt-16">
                                 <label for="qAmount">Số tiền giao dịch</label>
@@ -114,7 +163,6 @@
                                     <select class="select" id="qAccount" name="accountId"></select>
                                 </div>
                             </div>
-                            <p class="hint inline-hint" id="qNoAcc" hidden></p>
                             <button type="submit" class="btn btn-dark btn-block mt-16">+ Thêm giao dịch</button>
                         </form>
                     </div>
@@ -131,17 +179,14 @@
                     </div>
                 </section>
 
-                <!-- ========== 4. BIỂU ĐỒ + DANH MỤC ========== -->
+                <!-- ========== 5. BIỂU ĐỒ + DANH MỤC ========== -->
                 <section class="widgets widgets-wide">
                     <div class="card">
                         <div class="card-header">
                             <h3>Thu – chi 6 tháng gần nhất</h3>
                             <div class="legend"><span><i class="sw sw-in"></i>Thu</span><span><i class="sw sw-out"></i>Chi</span></div>
                         </div>
-                        <div class="chart-wrap">
-                            <div class="bar-chart" id="barChart" role="group" aria-label="Biểu đồ thu chi 6 tháng"></div>
-                            <p class="chart-empty" id="chartEmpty" hidden>Chưa có dữ liệu thu chi – biểu đồ sẽ hiện khi bạn bắt đầu ghi chép.</p>
-                        </div>
+                        <div class="bar-chart" id="barChart" role="img" aria-label="Biểu đồ thu chi 6 tháng"></div>
                         <div class="chart-tip" id="chartTip" hidden></div>
                     </div>
                     <div class="card">
@@ -150,7 +195,7 @@
                     </div>
                 </section>
 
-                <!-- ========== 5. GIAO DỊCH GẦN ĐÂY + MỤC TIÊU ========== -->
+                <!-- ========== 6. GIAO DỊCH GẦN ĐÂY + MỤC TIÊU ========== -->
                 <section class="widgets widgets-wide">
                     <div class="card">
                         <div class="card-header"><h3>Giao dịch gần đây</h3><a class="text-green" href="lich-su.html">Xem tất cả →</a></div>
@@ -168,9 +213,9 @@
         </div>
     </div>
 
-    <script type="module" src="../../assets/js/store.js"></script>
-    <script type="module" src="../../assets/js/layout.js"></script>
-    <script type="module" src="../../assets/js/tx-form.js"></script>
-    <script type="module" src="../../assets/js/pages/tong-quan.js"></script>
+    <script src="../../assets/js/store.js"></script>
+    <script src="../../assets/js/layout.js"></script>
+    <script src="../../assets/js/tx-form.js"></script>
+    <script src="../../assets/js/pages/tong-quan.js"></script>
 </body>
 </html>
