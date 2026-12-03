@@ -25,18 +25,26 @@
             <form id="forgotForm" novalidate>
                 <div class="form-group">
                     <label for="email">Email đã đăng ký</label>
-                    <input class="input" type="email" id="email" name="email" placeholder="email@sinhvien.edu.vn">
+                    <input class="input" type="email" id="email" name="email" placeholder="email@sinhvien.edu.vn" autocomplete="email">
                     <span class="field-error" data-for="email"></span>
                 </div>
                 <div class="form-group">
                     <label for="name">Họ và tên đã đăng ký</label>
-                    <input class="input" id="name" name="name" placeholder="Nguyễn Văn An">
+                    <input class="input" id="name" name="name" placeholder="Nguyễn Văn An" autocomplete="name">
                     <span class="field-error" data-for="name"></span>
                 </div>
                 <div class="form-group">
                     <label for="password">Mật khẩu mới</label>
-                    <input class="input" type="password" id="password" name="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+                    <div class="pass-field">
+                        <input class="input" type="password" id="password" name="password" placeholder="Ít nhất 6 ký tự, khác mật khẩu cũ" autocomplete="new-password">
+                        <button type="button" class="pass-toggle" data-toggle-pass aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+                    </div>
                     <span class="field-error" data-for="password"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password2">Nhập lại mật khẩu mới</label>
+                    <input class="input" type="password" id="password2" name="password2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+                    <span class="field-error" data-for="password2"></span>
                 </div>
                 <button class="btn btn-dark btn-lg btn-block mt-16" type="submit">Đặt lại mật khẩu</button>
             </form>
@@ -45,8 +53,8 @@
         <a class="auth-back" href="dang-nhap.html">← Quay lại đăng nhập</a>
     </main>
 
-    <script src="../assets/js/store.js"></script>
-    <script src="../assets/js/layout.js"></script>
-    <script src="../assets/js/pages/auth.js"></script>
+    <script type="module" src="../assets/js/store.js"></script>
+    <script type="module" src="../assets/js/layout.js"></script>
+    <script type="module" src="../assets/js/pages/auth.js"></script>
 </body>
 </html>
