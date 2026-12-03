@@ -1,16 +1,3 @@
-/* =====================================================================
-   FINSTART – APP.CSS
-   Bố cục khu vực sau đăng nhập (Bảng điều khiển): Sidebar + Topbar.
-   Sidebar / Topbar được sinh tự động bởi assets/js/layout.js
-   Mục lục:
-     1. Khung ứng dụng
-     2. Sidebar
-     3. Topbar
-     4. Đầu trang (breadcrumb, tiêu đề, banner)
-     5. Thẻ thống kê
-     6. Thanh công cụ bảng
-     7. Responsive
-   ===================================================================== */
 
 /* ========== 1. KHUNG ========== */
 .app-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
