@@ -5,6 +5,9 @@ Nhóm: Phạm Thu Hương · Đinh Minh Thư · Đỗ Thị Lan Hương · Võ H
 
 Website tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt, chạy được trên GitHub Pages.
 
+
+
+
 ## Chạy thử
 
 - **Cách 1:** mở `index.html` bằng VS Code → chuột phải → **Open with Live Server**.
@@ -68,6 +71,8 @@ Trang Blog có khu **"Tạp chí Kinh tế – Luật và Ngân hàng"** (Học 
 - Trang Blog đang mở sẽ tự tải lại dữ liệu mỗi 10 phút, không cần F5.
 
 ## Lưu ý kỹ thuật
+
+
 
 - Dữ liệu người dùng lưu trong **localStorage của trình duyệt** (không có máy chủ). Mật khẩu được băm SHA-256 + salt trước khi lưu. Dùng *Cài đặt → Tải bản sao lưu* để mang dữ liệu sang máy khác.
 - Tên file không dấu, không khoảng trắng để chạy ổn định trên GitHub Pages / mọi hệ điều hành.
