@@ -23,7 +23,7 @@ window.FS.POSTS = [
         title: 'Top 5 công việc part-time vừa có thu nhập vừa tích lũy kinh nghiệm',
         excerpt: 'Tránh xa các việc làm chân tay không tạo giá trị lâu dài. Khám phá cơ hội Content, Trợ lý dữ liệu, Quản trị fanpage...',
         author: 'Minh Trang', date: '2026-10-08', read: 5,
-        image: '../assets/img/sinh-vien.png'
+        image: 'https://huflit.edu.vn/wp-content/uploads/2026/02/sinh-vien-co-nen-di-lam-them-hay-khong-1.jpg'
     },
     {
         id: 3, cat: 'giang-duong', views: 1960,
