@@ -34,3 +34,9 @@ tbody.collapsed tr:not(.day-row) { display: none; }
     .date-range { flex: 1 1 100%; }
     .date-range .input { flex: 1; }
 }
+
+/* Đồng nhất độ rộng chữ số trong phần tổng hợp thu chi */
+body[data-page="history"] .summary-bar strong {
+    font-variant-numeric: tabular-nums;
+}
+
