@@ -106,23 +106,110 @@
         </section>
     </main>
 
-    <!-- Popup xác nhận nâng cấp (khi đã đăng nhập) -->
-    <div class="modal-backdrop" id="planModal" hidden>
-        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+    <!-- ========== POPUP THANH TOÁN (khi đã đăng nhập) ==========
+         Gói trả phí CHỈ được kích hoạt sau khi bước thanh toán thành công.
+         Đóng popup / thanh toán lỗi → vẫn giữ gói cũ. Logic: assets/js/pages/san-pham.js -->
+    <div class="modal-backdrop" id="checkoutModal" hidden>
+        <div class="modal modal-checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle">
             <button type="button" class="icon-btn modal-close" data-close aria-label="Đóng">✕</button>
-            <h2 id="planTitle">Nâng cấp gói</h2>
-            <p id="planText"></p>
-            <div class="modal-actions">
-                <button class="btn btn-outline" data-close>Để sau</button>
-                <button class="btn btn-primary" id="planConfirm">Xác nhận nâng cấp</button>
-            </div>
+
+            <!-- Bước 1: đơn hàng + thông tin thanh toán -->
+            <section class="co-step" data-step="pay">
+                <span class="eyebrow">Thanh toán an toàn</span>
+                <h2 id="coTitle">Nâng cấp gói</h2>
+                <div class="co-summary">
+                    <div><span>Gói dịch vụ</span><strong id="coPlan"></strong></div>
+                    <div><span>Thời hạn</span><strong id="coPeriod"></strong></div>
+                    <div class="co-total"><span>Tổng thanh toán</span><strong id="coAmount"></strong></div>
+                </div>
+
+                <form id="payForm" novalidate>
+                    <fieldset class="pay-methods">
+                        <legend>Phương thức thanh toán</legend>
+                        <label class="pay-method"><input type="radio" name="method" value="card" checked><span>💳 Thẻ ATM / Visa / Mastercard</span></label>
+                        <label class="pay-method"><input type="radio" name="method" value="wallet"><span>📱 Ví điện tử (xác thực OTP)</span></label>
+                    </fieldset>
+
+                    <!-- Thẻ ngân hàng -->
+                    <div class="pay-panel" data-panel="card">
+                        <div class="form-group">
+                            <label for="cardNumber">Số thẻ <span class="card-brand" id="cardBrand"></span></label>
+                            <input class="input" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23">
+                            <span class="field-error" data-for="cardNumber"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Tên chủ thẻ (in trên thẻ)</label>
+                            <input class="input" id="cardName" name="cardName" autocomplete="cc-name" placeholder="NGUYEN VAN AN" maxlength="40">
+                            <span class="field-error" data-for="cardName"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardExp">Hết hạn (MM/YY)</label>
+                                <input class="input" id="cardExp" name="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5">
+                                <span class="field-error" data-for="cardExp"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV</label>
+                                <input class="input" id="cardCvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="3 số mặt sau" maxlength="3">
+                                <span class="field-error" data-for="cardCvv"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ví điện tử + OTP -->
+                    <div class="pay-panel" data-panel="wallet" hidden>
+                        <div class="form-group">
+                            <label for="walletPhone">Số điện thoại đăng ký ví</label>
+                            <div class="otp-row">
+                                <input class="input" id="walletPhone" name="walletPhone" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" maxlength="12">
+                                <button class="btn btn-outline" type="button" id="sendOtpBtn">Gửi mã OTP</button>
+                            </div>
+                            <span class="field-error" data-for="walletPhone"></span>
+                        </div>
+                        <div class="form-group" id="otpGroup" hidden>
+                            <label for="walletOtp">Mã OTP (6 số)</label>
+                            <input class="input" id="walletOtp" name="walletOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="••••••" maxlength="6">
+                            <span class="hint" id="otpHint"></span>
+                            <span class="field-error" data-for="walletOtp"></span>
+                        </div>
+                    </div>
+
+                    <p class="sandbox-note">🔒 Môi trường thử nghiệm của đồ án – <b>không trừ tiền thật</b>. Thẻ thử thành công:
+                        <code>4111 1111 1111 1111</code>, hạn bất kỳ trong tương lai, CVV 3 số bất kỳ.
+                        Thẻ thử bị từ chối: <code>4000 0000 0000 0002</code>.</p>
+                    <div class="form-alert" id="payAlert" role="alert"></div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-outline" data-close>Hủy</button>
+                        <button type="submit" class="btn btn-primary" id="payBtn">Thanh toán</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Bước 2: đang xử lý (không cho đóng popup) -->
+            <section class="co-step co-center" data-step="processing" hidden aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span>
+                <h2>Đang xử lý thanh toán…</h2>
+                <p>Vui lòng không đóng cửa sổ này.</p>
+            </section>
+
+            <!-- Bước 3: thành công -->
+            <section class="co-step co-center" data-step="done" hidden aria-live="polite">
+                <span class="co-success" aria-hidden="true">✓</span>
+                <h2>Thanh toán thành công!</h2>
+                <p id="coDoneText"></p>
+                <dl class="co-receipt" id="coReceipt"></dl>
+                <div class="modal-actions co-actions">
+                    <a class="btn btn-outline" href="app/cai-dat.html#goi-dich-vu">Xem lịch sử thanh toán</a>
+                    <a class="btn btn-primary" href="app/tong-quan.html">Vào bảng điều khiển</a>
+                </div>
+            </section>
         </div>
     </div>
 
     <footer id="site-footer"></footer>
 
-    <script src="../assets/js/store.js"></script>
-    <script src="../assets/js/layout.js"></script>
-    <script src="../assets/js/pages/san-pham.js"></script>
+    <script type="module" src="../assets/js/store.js"></script>
+    <script type="module" src="../assets/js/layout.js"></script>
+    <script type="module" src="../assets/js/pages/san-pham.js"></script>
 </body>
 </html>
