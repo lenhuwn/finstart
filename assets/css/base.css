@@ -1,18 +1,4 @@
-/* =====================================================================
-   FINSTART – BASE.CSS
-   Hệ thống thiết kế dùng chung cho TOÀN BỘ website.
-   Màu sắc lấy theo bộ token thiết kế trên Stitch (#006C49 / #BA1A1A).
-   Mục lục:
-     1. Biến (design tokens)
-     2. Reset & mặc định
-     3. Chữ (typography)
-     4. Nút (buttons)
-     5. Form (input, select, textarea)
-     6. Card, badge, tag, chip
-     7. Bảng (table)
-     8. Modal & toast
-     9. Tiện ích (utilities)
-   ===================================================================== */
+
 
 /* ========== 1. BIẾN ========== */
 :root {
