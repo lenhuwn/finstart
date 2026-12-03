@@ -12,28 +12,34 @@
     <link rel="stylesheet" href="../assets/css/public.css">
     <link rel="stylesheet" href="../assets/css/pages/auth.css">
 </head>
-
+<!-- Cổng ĐĂNG NHẬP + ĐĂNG KÝ (2 tab) + CHẾ ĐỘ KHÁCH.
+     dang-ky.html tự chuyển về đây với tab Đăng ký. -->
 <body data-layout="auth" data-root="../" data-page="login">
 
     <main class="auth-shell">
         <div class="auth-card">
-
+            <!-- ========== 1. LOGO + TIÊU ĐỀ ========== -->
             <a class="logo" href="../index.html"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006C49"/><path d="M8 22.5l5.5-6 4 3.5L23 11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="11" r="2.2" fill="#C9F9E7"/></svg><span>Fin<b>Start</b></span></a>
             <h1 id="authTitle">Chào mừng trở lại</h1>
             <p class="auth-lead" id="authLead">Đăng nhập để vào bảng điều khiển tài chính của bạn.</p>
 
+            <!-- ========== 2. CHẾ ĐỘ KHÁCH ========== -->
             <button class="btn btn-primary btn-lg btn-block" type="button" id="guestBtn">Dùng thử ngay – không cần tài khoản</button>
             <p class="guest-hint">Chế độ khách: dùng đủ mọi tính năng với dữ liệu mẫu, <b>không lưu</b> khi đóng tab.</p>
 
             <div class="divider">hoặc dùng tài khoản</div>
 
+            <!-- ========== 3. TAB ========== -->
             <div class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
                 <button type="button" role="tab" id="tab-login" aria-controls="loginForm" aria-selected="true" class="active" data-tab="login">Đăng nhập</button>
                 <button type="button" role="tab" id="tab-register" aria-controls="registerForm" aria-selected="false" data-tab="register">Đăng ký</button>
             </div>
 
             <div class="form-alert" id="formAlert" role="alert"></div>
+            <!-- Hiện khi đi từ nút "Nâng cấp" ở bảng giá (?plan=pro|expert) – thấy được ở cả 2 tab -->
+            <p class="plan-note" id="planNote" hidden></p>
 
+            <!-- ========== 4A. ĐĂNG NHẬP ========== -->
             <form id="loginForm" role="tabpanel" aria-labelledby="tab-login" novalidate>
                 <div class="form-group">
                     <label for="email">Email</label>
@@ -42,17 +48,22 @@
                 </div>
                 <div class="form-group">
                     <div class="label-row"><label for="password">Mật khẩu</label><a href="quen-mat-khau.html">Quên mật khẩu?</a></div>
-                    <input class="input" type="password" id="password" name="password" placeholder="Mật khẩu" autocomplete="current-password">
+                    <div class="pass-field">
+                        <input class="input" type="password" id="password" name="password" placeholder="Mật khẩu" autocomplete="current-password">
+                        <button type="button" class="pass-toggle" data-toggle-pass aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+                    </div>
                     <span class="field-error" data-for="password"></span>
                 </div>
+                <label class="checkbox remember"><input type="checkbox" name="remember" checked> Ghi nhớ đăng nhập trên máy này</label>
                 <button class="btn btn-dark btn-lg btn-block mt-16" type="submit">Đăng nhập</button>
-                <p class="demo-line">Tài khoản mẫu: <button type="button" class="link-btn" id="demoBtn">demo@finstart.vn / finstart123</button></p>
+                <p class="demo-line">Tài khoản mẫu (có sẵn dữ liệu 3 tháng): <button type="button" class="link-btn" id="demoBtn">demo@finstart.vn / finstart123</button></p>
             </form>
 
+            <!-- ========== 4B. ĐĂNG KÝ ========== -->
             <form id="registerForm" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
                 <div class="form-group">
                     <label for="name">Họ và tên</label>
-                    <input class="input" id="name" name="name" placeholder="Nguyễn Văn An" autocomplete="name">
+                    <input class="input" id="name" name="name" placeholder="Nguyễn Văn An" autocomplete="name" maxlength="60">
                     <span class="field-error" data-for="name"></span>
                 </div>
                 <div class="form-group">
@@ -62,10 +73,18 @@
                 </div>
                 <div class="form-group">
                     <label for="regPassword">Mật khẩu</label>
-                    <input class="input" type="password" id="regPassword" name="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+                    <div class="pass-field">
+                        <input class="input" type="password" id="regPassword" name="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+                        <button type="button" class="pass-toggle" data-toggle-pass aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+                    </div>
                     <span class="field-error" data-for="password"></span>
                 </div>
-                <p class="plan-note" id="planNote" hidden></p>
+                <div class="form-group">
+                    <label for="regPassword2">Nhập lại mật khẩu</label>
+                    <input class="input" type="password" id="regPassword2" name="password2" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+                    <span class="field-error" data-for="password2"></span>
+                </div>
+                <p class="hint mt-8">Tài khoản mới bắt đầu trống – bạn tự thêm ví và ghi chép của mình.</p>
                 <button class="btn btn-dark btn-lg btn-block mt-16" type="submit">Tạo tài khoản</button>
                 <p class="demo-line">Bằng việc đăng ký, bạn đồng ý với <a href="dieu-khoan-dich-vu.html">Điều khoản</a> và <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
             </form>
@@ -74,8 +93,8 @@
         <a class="auth-back" href="../index.html">← Về trang chủ</a>
     </main>
 
-    <script src="../assets/js/store.js"></script>
-    <script src="../assets/js/layout.js"></script>
-    <script src="../assets/js/pages/auth.js"></script>
+    <script type="module" src="../assets/js/store.js"></script>
+    <script type="module" src="../assets/js/layout.js"></script>
+    <script type="module" src="../assets/js/pages/auth.js"></script>
 </body>
 </html>
