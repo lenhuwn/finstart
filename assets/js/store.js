@@ -176,7 +176,7 @@ import {
     };
 
     FS.amountError = function (n) {
-        if (typeof n !== 'number' || isNaN(n) || n <= 0) return 'Vui lòng nhập số tiền hợp lệ lớn hơn 0 (ví dụ: 50.000, 50k, 1,5tr).';
+        if (typeof n !== 'number' || isNaN(n) || n <= 0) return 'Vui lòng nhập số tiền hợp lệ lớn hơn 0 (ví dụ: 50.000).';
         if (n > FS.MAX_AMOUNT) return 'Số tiền quá lớn (tối đa 10 tỷ đồng mỗi giao dịch).';
         return '';
     };
