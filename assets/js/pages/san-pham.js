@@ -210,7 +210,7 @@
     }
     $('sendOtpBtn').addEventListener('click', () => {
         const phone = cleanPhone();
-        if (!setError('walletPhone', PHONE_RE.test(phone) ? '' : 'Số điện thoại di động không hợp lệ (10 số, bắt đầu bằng 03/05/07/08/09).')) return;
+        if (!setError('walletPhone', PHONE_RE.test(phone) ? '' : 'Số điện thoại di động đã nhập không hợp lệ (10 số, bắt đầu bằng 03/05/07/08/09).')) return;
         otp = { code: String(Math.floor(100000 + Math.random() * 900000)), phone, expires: Date.now() + 2 * 60 * 1000 };
         $('otpGroup').hidden = false;
         // Bản demo không gửi SMS thật → hiển thị mã ngay trên màn hình
@@ -292,7 +292,6 @@
     }
 
     renderPlans();
-
     // Đến từ Đăng nhập / Đăng ký (hoặc nút "Gia hạn" trong Cài đặt) với ?checkout=pro|expert
     // → mở ngay bước thanh toán. Khách được hướng dẫn tạo tài khoản trước.
     const want = params.get('checkout');
