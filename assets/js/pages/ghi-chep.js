@@ -1,7 +1,3 @@
-/* =====================================================================
-   TRANG: GHI CHÉP THU CHI – thống kê tháng, bảng, lọc, phân trang,
-   thêm/sửa/xóa, ghi chép hàng loạt, xuất báo cáo
-   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;

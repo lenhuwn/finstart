@@ -26,7 +26,6 @@
             </div>
           </article>`;
     }
-
     /* ---------- Tin từ Tạp chí Kinh tế - Luật và Ngân hàng (assets/data/jelb.js) ---------- */
     const timeAgo = iso => {
         const mins = Math.round((Date.now() - new Date(iso)) / 60000);
