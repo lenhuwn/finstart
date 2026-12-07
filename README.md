@@ -5,14 +5,18 @@ Nhóm: Phạm Thu Hương · Đinh Minh Thư · Đỗ Thị Lan Hương · Võ H
 
 Website tĩnh (HTML + CSS + JavaScript thuần), không cần cài đặt, chạy được trên GitHub Pages.
 
-
-
-
 ## Chạy thử
 
 - **Cách 1:** mở `index.html` bằng VS Code → chuột phải → **Open with Live Server**.
 - **Cách 2:** bật GitHub Pages (Settings → Pages → Branch `main` / root) rồi mở link được cấp.
 - **Tài khoản demo:** `demo@finstart.vn` / `finstart123` (có sẵn dữ liệu mẫu 3 tháng), hoặc tự đăng ký tài khoản mới.
+- **Tài khoản mới bắt đầu trống** (không có ví, giao dịch, ngân sách điền sẵn). Muốn xem thử với dữ liệu mẫu: dùng chế độ khách, tài khoản demo hoặc *Cài đặt → Nạp dữ liệu mẫu*.
+- **Thanh toán thử gói PRO / Chuyên sâu** (môi trường thử nghiệm, không trừ tiền thật):
+  - Thẻ thành công: `4111 1111 1111 1111`, hạn bất kỳ trong tương lai (vd. `12/30`), CVV 3 số bất kỳ.
+  - Thẻ bị từ chối: `4000 0000 0000 0002` – để kiểm tra gói **không** được kích hoạt khi thanh toán lỗi.
+  - Ví điện tử: nhập số di động 10 số → *Gửi mã OTP* → mã hiện ngay trên màn hình (bản demo).
+
+Chi tiết các thay đổi gần nhất: xem [CAP-NHAT-12-2026.md](CAP-NHAT-12-2026.md).
 
 ## Cấu trúc thư mục
 
@@ -35,7 +39,7 @@ pages/
     ├── tai-khoan.html        Tài khoản / ví (thêm, sửa, xóa, chuyển tiền, sao kê)
     ├── ghi-chep.html         Ghi chép thu chi (thêm, sửa, xóa, ghi hàng loạt)
     ├── lich-su.html          Lịch sử giao dịch (lọc, nhóm theo ngày, xuất CSV/Excel)
-    └── cai-dat.html          Cài đặt (hồ sơ, ngân sách, mật khẩu, sao lưu)
+    └── cai-dat.html          Cài đặt (hồ sơ, ngân sách, mật khẩu, sao lưu, gói & thanh toán)
 assets/
 ├── css/
 │   ├── base.css              Biến màu, nút, form, card, bảng, modal (dùng chung)
@@ -72,7 +76,7 @@ Trang Blog có khu **"Tạp chí Kinh tế – Luật và Ngân hàng"** (Học 
 
 ## Lưu ý kỹ thuật
 
-
-
 - Dữ liệu người dùng lưu trong **localStorage của trình duyệt** (không có máy chủ). Mật khẩu được băm SHA-256 + salt trước khi lưu. Dùng *Cài đặt → Tải bản sao lưu* để mang dữ liệu sang máy khác.
+- Gói trả phí chỉ đổi qua `FS.auth.purchasePlan()` sau khi bước thanh toán báo thành công; hóa đơn chỉ lưu số thẻ dạng che (`•••• 1111`), **không bao giờ lưu số thẻ đầy đủ hay CVV**.
+- Vì là web tĩnh, mọi kiểm tra (thanh toán, gói, mật khẩu) đều chạy trên trình duyệt – bản thật cần máy chủ và cổng thanh toán để xác nhận giao dịch.
 - Tên file không dấu, không khoảng trắng để chạy ổn định trên GitHub Pages / mọi hệ điều hành.
