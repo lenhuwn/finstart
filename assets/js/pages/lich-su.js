@@ -17,8 +17,13 @@
         const keep = { m: $('monthFilter').value, a: $('accFilter').value };
         $('monthFilter').innerHTML = '<option value="all">Tất cả các tháng</option>' +
             FS.db.months().map(m => `<option value="${m}">${FS.fmt.month(m)}</option>`).join('');
-        $('monthFilter').value = keep.m || (params.get('q') ? 'all' : FS.fmt.today().slice(0, 7));
-        $('accFilter').innerHTML = '<option value="all">Tất cả tài khoản</option>' +
+            $('monthFilter').value = keep.m || (params.get('q') ? 'all' : FS.fmt.today().slice(0, 7));
+
+            // Nếu tháng được chọn không còn trong bộ lọc, hiển thị tất cả các tháng
+            if ($('monthFilter').selectedIndex === -1) {
+                $('monthFilter').value = 'all';
+            }     
+               $('accFilter').innerHTML = '<option value="all">Tất cả tài khoản</option>' +
             FS.db.accounts().map(a => `<option value="${a.id}">${FS.escape(a.name)}</option>`).join('');
         $('accFilter').value = keep.a && $('accFilter').querySelector(`option[value="${keep.a}"]`) ? keep.a : 'all';
     }
