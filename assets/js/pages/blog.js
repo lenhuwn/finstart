@@ -1,6 +1,3 @@
-/* =====================================================================
-   TRANG: BLOG – lọc theo danh mục, tìm kiếm, đọc nhiều, đăng ký bản tin
-   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -12,7 +9,12 @@
 
     const $ = id => document.getElementById(id);
     const esc = FS.escape;
-    const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const norm = s => String(s)
+    .toLowerCase()
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd');
 
     function card(p) {
         return `<article class="post-card">
@@ -26,7 +28,7 @@
           </article>`;
     }
 
-    /* ---------- Tin từ Tạp chí Kinh tế - Luật và Ngân hàng (assets/data/jelb.js) ---------- */
+    /* Tin từ Tạp chí Kinh tế - Luật và Ngân hàng */
     const timeAgo = iso => {
         const mins = Math.round((Date.now() - new Date(iso)) / 60000);
         if (mins < 1) return 'vừa xong';
