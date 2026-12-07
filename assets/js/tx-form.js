@@ -1,11 +1,11 @@
-/* ============================
+/* =====================================================================
    FINSTART – TX-FORM.JS
    Popup THÊM / SỬA giao dịch dùng chung cho mọi trang trong bảng điều khiển.
    Gọi: FS.openTxModal()            → thêm mới
         FS.openTxModal(giaoDich)    → sửa
         FS.openTxModal({type:'thu'})→ thêm mới, chọn sẵn loại
    Kèm FS.accountOptions(): danh sách ví cho mọi ô "Tài khoản / ví".
-   ======================================== */
+   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -110,6 +110,7 @@
         form.amount.setAttribute('aria-invalid', String(!!msg));
     }
     seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setType(b.dataset.value); });
+
     FS.openTxModal = function (tx) {
         tx = tx || {};
         const editing = !!tx.id;
@@ -156,12 +157,14 @@
         FS.closeModal('txModal');
         FS.toast(editing ? 'Đã cập nhật giao dịch.' : 'Đã thêm giao dịch mới' + (newWallet ? ' và tạo "Ví tiền mặt".' : '.'), 'success');
     });
+
     // Mở sẵn popup khi URL có #them (ví dụ từ nút "Thêm ghi chép mới" ở trang khác)
     // Trang Tài khoản dùng #them cho popup "Thêm tài khoản" nên bỏ qua ở đó.
     if (location.hash === '#them' && document.body.dataset.page !== 'accounts') {
         setTimeout(() => FS.openTxModal(), 50);
         history.replaceState(null, '', location.pathname + location.search);   // F5 không tự mở lại popup
     }
+
     // Xóa giao dịch dùng chung
     FS.deleteTxConfirm = async function (id) {
         if (await FS.confirm('Bạn chắc chắn muốn xóa giao dịch này? Thao tác không thể hoàn tác.', 'Xóa')) {

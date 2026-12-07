@@ -1,4 +1,13 @@
-
+// =====================================================================
+// FINSTART – CẬP NHẬT TIN TỪ "TẠP CHÍ KINH TẾ - LUẬT VÀ NGÂN HÀNG" (JELB)
+// Nguồn: https://jelb.hvnh.edu.vn (Học viện Ngân hàng) – nguồn Atom chính thức của tạp chí.
+//
+// Chạy:   node scripts/update-jelb.mjs
+// Tự động: GitHub Actions chạy mỗi giờ (.github/workflows/update-jelb.yml)
+// Kết quả: assets/data/jelb.js  →  window.FS_JELB = { ... }
+//   (dùng file .js thay vì .json để trang web đọc được cả khi mở file trực tiếp)
+//
+// Lưu ý quyền riêng tư: KHÔNG lưu email tác giả có trong nguồn tin.
 // =====================================================================
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';

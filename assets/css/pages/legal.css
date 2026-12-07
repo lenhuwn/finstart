@@ -42,18 +42,3 @@
     .legal-body { padding: 24px 20px; }
     .support-cards { grid-template-columns: 1fr; margin-top: -20px; }
 }
-/* Tối ưu menu chính sách trên điện thoại */
-@media (max-width: 480px) {
-    .legal-nav {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .legal-nav a {
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-        padding: 10px 12px;
-    }
-}

@@ -1,3 +1,13 @@
+/* =====================================================================
+   FINSTART – PUBLIC.CSS
+   Bố cục cho các trang công khai: Header, Footer, các khối section.
+   Header / Footer được sinh tự động bởi assets/js/layout.js
+   Mục lục:
+     1. Logo
+     2. Header + menu di động
+     3. Section dùng chung (hero, heading, CTA)
+     4. Footer
+   ===================================================================== */
 
 /* ========== 1. LOGO ========== */
 .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--ink); }

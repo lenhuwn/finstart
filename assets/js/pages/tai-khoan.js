@@ -1,5 +1,6 @@
-/* ===========================TRANG: TÀI KHOẢN – danh sách, lọc, thêm/sửa/xóa, chuyển tiền, sao kê ============================== */
-
+/* =====================================================================
+   TRANG: TÀI KHOẢN – danh sách, lọc, thêm/sửa/xóa, chuyển tiền, sao kê
+   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -12,6 +13,7 @@
 
     $('typeFilter').innerHTML += FS.ACCOUNT_TYPES.map(t => `<option value="${t}">${t}</option>`).join('');
     $('accType').innerHTML = FS.ACCOUNT_TYPES.map(t => `<option>${t}</option>`).join('');
+
     /* ---------- 1. Hiển thị bảng ---------- */
     function render() {
         const d = FS.db.view();
@@ -19,13 +21,14 @@
         const type = $('typeFilter').value;
         const rep = $('reportFilter').value;
         const all = d.accounts;
+
         $('countAll').textContent = all.filter(a => a.status !== 'Tạm khóa').length;
         $('countSaving').textContent = all.filter(a => a.type === 'Sổ tiết kiệm').length;
         $('countLocked').textContent = all.filter(a => a.status === 'Tạm khóa').length;
         $('totalAssets').innerHTML = FS.fmt.money(FS.db.totalAssets()).replace(' đ', '') + ' <small>đ</small>';
 
         const list = all.filter(a =>
-            (tab === 'all'? a.status !== 'Tạm khóa' : tab === 'saving' ? a.type === 'Sổ tiết kiệm' : a.status === 'Tạm khóa') &&
+            (tab === 'all' ? a.status !== 'Tạm khóa' : tab === 'saving' ? a.type === 'Sổ tiết kiệm' : a.status === 'Tạm khóa') &&
             (type === 'all' || a.type === type) &&
             (rep === 'all' || (rep === 'yes') === (a.inReport !== false)) &&
             (!q || (a.name + ' ' + (a.note || '')).toLowerCase().includes(q)));
@@ -36,6 +39,7 @@
             counts[t.accountId] = (counts[t.accountId] || 0) + 1;
             if (t.toAccountId) counts[t.toAccountId] = (counts[t.toAccountId] || 0) + 1;
         });
+
         $('accRows').innerHTML = list.map(a => {
             const bal = FS.db.balance(a.id, d);
             const statusCls = a.status === 'Đang hoạt động' ? 'badge-green' : a.status === 'Đang tích lũy' ? 'badge-blue' : 'badge-red';
@@ -111,6 +115,7 @@
         const n = FS.fmt.parseMoney(form.accInitial.value);
         if (!isNaN(n) && n > 0 && n <= FS.MAX_AMOUNT) form.accInitial.value = n.toLocaleString('vi-VN');
     });
+
     form.addEventListener('submit', e => {
         e.preventDefault();
         const id = form.accId.value;
@@ -169,6 +174,7 @@
             FS.toast('Đã chuyển ' + FS.fmt.money(amount) + '.', 'success');
         } catch (ex) { FS.toast(ex.message, 'error'); }
     });
+
     /* ---------- 5. Hành động trên từng dòng ---------- */
     $('accRows').addEventListener('click', async e => {
         const b = e.target.closest('[data-act]'); if (!b) return;
@@ -189,8 +195,10 @@
             catch (ex) { FS.toast(ex.message, 'error'); }
         }
     });
+
     document.addEventListener('fs:change', render);
     render();
+
     // Mở sẵn popup "Thêm tài khoản" khi đi từ link …/tai-khoan.html#them (hướng dẫn bắt đầu, form ghi chép)
     if (location.hash === '#them') {
         setTimeout(() => openAcc(), 50);

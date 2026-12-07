@@ -1,4 +1,6 @@
-/* ===========================TRANG: TÀI KHOẢN (pages/app/tai-khoan.html)================================== */
+/* =====================================================================
+   TRANG: TÀI KHOẢN (pages/app/tai-khoan.html)
+   ===================================================================== */
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
 .tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--border); }
 .tab:hover { color: var(--ink); }

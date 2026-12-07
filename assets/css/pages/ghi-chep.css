@@ -34,29 +34,3 @@ tbody.collapsed tr:not(.day-row) { display: none; }
     .date-range { flex: 1 1 100%; }
     .date-range .input { flex: 1; }
 }
-
-/* Đồng nhất độ rộng chữ số trong phần tổng hợp thu chi */
-body[data-page="history"] .summary-bar strong {
-    font-variant-numeric: tabular-nums;
-}
-
-/* Hiệu ứng hover cho bảng giao dịch */
-.table tbody tr {
-    transition: background-color 0.2s ease;
-}
-
-.table tbody tr:hover {
-    background-color: #f5f9f7;
-}
-
-/* Làm nổi bật số tiền */
-.table td.num {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-/* Hiệu ứng cho bộ lọc ngày */
-.date-range .input:focus {
-    border-color: var(--primary);
-    outline: none;
-}

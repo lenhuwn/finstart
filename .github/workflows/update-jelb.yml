@@ -1,4 +1,5 @@
-
+# Tự động cập nhật tin từ "Tạp chí Kinh tế - Luật và Ngân hàng" mỗi giờ
+# → ghi vào assets/data/jelb.js để trang Blog hiển thị.
 name: Cập nhật tin Tạp chí Kinh tế - Luật và Ngân hàng
 
 on:

@@ -1,3 +1,6 @@
+/* =====================================================================
+   TRANG: BLOG – lọc theo danh mục, tìm kiếm, đọc nhiều, đăng ký bản tin
+   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -24,7 +27,7 @@
           </article>`;
     }
 
-    /* Tin từ Tạp chí Kinh tế - Luật và Ngân hàng  */
+    /* ---------- Tin từ Tạp chí Kinh tế - Luật và Ngân hàng (assets/data/jelb.js) ---------- */
     const timeAgo = iso => {
         const mins = Math.round((Date.now() - new Date(iso)) / 60000);
         if (mins < 1) return 'vừa xong';

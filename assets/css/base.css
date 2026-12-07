@@ -1,4 +1,18 @@
-
+/* =====================================================================
+   FINSTART – BASE.CSS
+   Hệ thống thiết kế dùng chung cho TOÀN BỘ website.
+   Màu sắc lấy theo bộ token thiết kế trên Stitch (#006C49 / #BA1A1A).
+   Mục lục:
+     1. Biến (design tokens)
+     2. Reset & mặc định
+     3. Chữ (typography)
+     4. Nút (buttons)
+     5. Form (input, select, textarea)
+     6. Card, badge, tag, chip
+     7. Bảng (table)
+     8. Modal & toast
+     9. Tiện ích (utilities)
+   ===================================================================== */
 
 /* ========== 1. BIẾN ========== */
 :root {
@@ -168,9 +182,13 @@ label, .label { font-size: 13px; font-weight: 600; color: var(--text); }
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(0, 108, 73, .14);
 }
-.input.is-invalid { border-color: var(--danger); }
+.input.is-invalid, .select.is-invalid { border-color: var(--danger); }
+.input.is-invalid:focus { box-shadow: 0 0 0 3px rgba(186, 26, 26, .14); }
 .field-error { font-size: 12px; color: var(--danger); min-height: 16px; }
 .hint { font-size: 12px; color: var(--subtle); }
+/* Gợi ý nằm dưới ô chọn ví khi người dùng chưa có ví nào */
+.inline-hint { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--primary-50); color: var(--primary-dark); font-size: 12.5px; line-height: 1.5; }
+.inline-hint a { font-weight: 600; text-decoration: underline; }
 
 .search-box { position: relative; display: flex; align-items: center; }
 .search-box svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--subtle); pointer-events: none; }
@@ -178,6 +196,23 @@ label, .label { font-size: 13px; font-weight: 600; color: var(--text); }
 
 .checkbox { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
 .checkbox input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* Hộp báo lỗi / thành công phía trên form (dùng ở Đăng nhập, Thanh toán…) */
+.form-alert { display: none; padding: 10px 12px; margin-bottom: 14px; border-radius: 10px; font-size: 13.5px; }
+.form-alert.show { display: block; }
+.form-alert.error { background: var(--danger-50); color: var(--danger); }
+.form-alert.success { background: var(--primary-50); color: var(--primary); }
+.form-alert.info { background: var(--info-50); color: var(--info); }
+
+/* Ô mật khẩu có nút Hiện / Ẩn */
+.pass-field { position: relative; }
+.pass-field .input { padding-right: 64px; }
+.pass-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    padding: 4px 10px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--primary);
+}
+.pass-toggle:hover { background: var(--primary-50); }
 
 /* Nút chọn Thu / Chi */
 .segmented { display: inline-flex; padding: 4px; background: var(--surface-2); border-radius: var(--radius-pill); }
@@ -222,6 +257,9 @@ label, .label { font-size: 13px; font-weight: 600; color: var(--text); }
 
 .empty-state { text-align: center; padding: 40px 16px; color: var(--muted); }
 .empty-state strong { display: block; color: var(--text); margin-bottom: 4px; font-size: 16px; }
+.empty-state p { max-width: 480px; margin: 4px auto 16px; font-size: 14px; }
+.empty-state .btn { margin-top: 4px; }
+.preset-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 /* ========== 7. BẢNG ========== */
 .table-wrap { overflow-x: auto; }
@@ -300,6 +338,8 @@ label, .label { font-size: 13px; font-weight: 600; color: var(--text); }
 }
 .toast.success { background: var(--primary); }
 .toast.error   { background: var(--danger); }
+.toast { cursor: pointer; }
+.toast svg { width: 18px; height: 18px; flex-shrink: 0; }
 
 @keyframes fade-in  { from { opacity: 0; } }
 @keyframes pop-in   { from { opacity: 0; transform: scale(.96); } }

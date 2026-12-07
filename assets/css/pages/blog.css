@@ -115,7 +115,7 @@
 .jelb-card h3 { font-size: 16px; line-height: 1.4; }
 .jelb-card h3 a:hover { color: var(--primary); }
 .jelb-authors { font-size: 13px; font-weight: 600; color: var(--text); }
-.jelb-summary { flex: 1; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.jelb-summary { flex: 1; font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .jelb-read { font-size: 13px; font-weight: 600; color: var(--primary); }
 .jelb-read:hover { text-decoration: underline; }
 

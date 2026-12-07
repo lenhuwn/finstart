@@ -1,181 +1,127 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tổng quan - Bảng điều khiển tài chính</title>
-    <!-- Link file CSS riêng cho trang Dashboard -->
-    <link rel="stylesheet" href="..\assests\css\tổng quan.css">
-</head>
-<body>
+/* =====================================================================
+   TRANG: TỔNG QUAN (pages/app/tong-quan.html)
+   ===================================================================== */
+.greeting { font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+.page-head h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.page-actions .select { width: auto; min-height: 42px; border-radius: var(--radius-pill); }
 
-    <div class="dashboard-container">
-        
-        <!-- ================= CỘT TRÁI: SIDEBAR ================= -->
-        <aside class="sidebar">
-            <div class="sidebar-logo">
-                <h2>FinStart</h2>
-                <p>GenZ Finance</p>
-            </div>
-            
-            <div class="user-profile-mini">
-                <div class="avatar">N</div>
-                <div class="info">
-                    <strong>Nguyễn Văn A</strong>
-                    <span>Sinh viên</span>
-                </div>
-            </div>
+/* ---------- Thông báo dữ liệu mẫu ---------- */
+.notice-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 16px 20px;
+    border: 1px solid #f1dfae; border-radius: var(--radius);
+    background: var(--warning-50); color: #6b4300;
+}
+.notice-bar strong { color: #4a2f00; }
+.notice-bar p { color: inherit; font-size: 14px; }
+.notice-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-            <nav class="sidebar-nav">
-                <a href="tổng quan.html" class="active">Tổng quan</a>
-                <a href="tài khoản.html">Tài khoản</a>
-                <a href="ghi chép thu chi.html">Ghi chép thu chi</a>
-                <a href="lịch sử.html">Lịch sử giao dịch</a>
-                <a href="sản phẩm.html">Sản phẩm tài chính</a>
-            </nav>
+/* ---------- Bắt đầu với FinStart ---------- */
+.onboarding { border-color: var(--mint); background: linear-gradient(135deg, #f3fbf7, var(--surface) 60%); }
+.onboarding .card-header { align-items: flex-start; }
+.onboarding .card-header p { font-size: 14px; margin-top: 2px; }
+.onb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.onb-steps li {
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+    padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+}
+.onb-steps li > div { flex: 1; }
+.onb-steps strong { display: block; font-size: 14px; color: var(--ink); }
+.onb-steps small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.onb-no { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--primary-50); color: var(--primary); font-weight: 800; font-size: 14px; }
+.onb-steps li.is-done { background: var(--primary-50); border-color: transparent; }
+.onb-steps li.is-done .onb-no { background: var(--primary); color: #fff; }
+.onb-hide { margin-top: 12px; }
 
-            <div class="sidebar-footer">
-                <a href="cai-dat.html">Cài đặt</a>
-                <a href="đăng nhập.html" class="logout">Đăng xuất</a>
-            </div>
-        </aside>
+/* ---------- Lưới widget ---------- */
+.widgets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.widgets-wide { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 
-        <!-- ================= CỘT PHẢI: NỘI DUNG CHÍNH ================= -->
-        <main class="main-content">
-            
-            <!-- Thanh Topbar -->
-            <header class="topbar">
-                <p>Chào buổi sáng, bạn đã sẵn sàng tiết kiệm chưa?</p>
-                <div class="topbar-actions">
-                    <input type="text" placeholder="Tìm kiếm...">
-                    <button>Hôm nay</button>
-                    <div class="icon-btn">🔔</div>
-                    <div class="icon-btn">👤</div>
-                </div>
-            </header>
+/* ---------- Phân bổ 50/30/20 ---------- */
+.total-spent { margin: 16px 0; padding: 16px; border-radius: 12px; background: var(--surface-2); }
+.total-spent span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--subtle); }
+.total-spent strong { font-family: var(--font-head); font-size: 26px; color: var(--ink); }
+.alloc-list { display: flex; flex-direction: column; gap: 16px; }
+.alloc-item .alloc-title { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 14px; }
+.alloc-item .alloc-title span { font-weight: 600; }
+.alloc-item .alloc-title small { color: var(--muted); }
+.alloc-item .progress { position: relative; height: 10px; overflow: visible; }
+.alloc-item .progress > span { max-width: 100%; }
+.alloc-item .target { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); border-radius: 2px; }
+.alert-box { margin-top: 20px; padding: 14px 16px; border-radius: 12px; font-size: 14px; }
+.alert-box strong { display: block; margin-bottom: 2px; }
+.alert-box.success { background: var(--primary-50); color: var(--primary); }
+.alert-box.warning { background: var(--warning-50); color: var(--warning); }
+.alert-box.info    { background: var(--info-50); color: var(--info); }
+.alert-box p { color: inherit; opacity: .9; }
 
-            <!-- Tiêu đề trang -->
-            <div class="page-header">
-                <div class="title-area">
-                    <h1>Bảng điều khiển tài chính cá nhân</h1>
-                    <span class="badge">Kỳ Tháng 10</span>
-                    <p>Tối ưu chi tiêu giảng đường & xây dựng quỹ tích lũy thông minh thế hệ mới.</p>
-                </div>
-                <div class="action-area">
-                    <button class="btn-outline">Đồng bộ ngân hàng</button>
-                    <button class="btn-primary">Sao kê nhanh</button>
-                </div>
-            </div>
+/* ---------- Biểu đồ cột thu/chi ---------- */
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.sw-in { background: #07a75c; }
+.sw-out { background: #ba1a1a; }
 
-            <!-- Khối 3 thẻ tóm tắt (Thu nhập, Chi tiêu, Số dư) -->
-            <section class="summary-cards">
-                <!-- Thẻ Thu nhập -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3>Tổng thu nhập</h3>
-                        <span class="tag green">+15% tháng trước</span>
-                    </div>
-                    <div class="card-value">12.500.000 <span>VNĐ</span></div>
-                    <p class="card-desc">Nguồn: Lương part-time (8.5tr), Trợ cấp (4.0tr)</p>
-                </div>
+.chart-wrap { position: relative; }
+.chart-empty {
+    position: absolute; inset: 12px 0 0; display: grid; place-items: center;
+    padding: 0 24px; text-align: center; font-size: 14px; color: var(--subtle); pointer-events: none;
+}
+.bar-chart { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; height: 240px; padding-top: 12px; border-bottom: 1px solid var(--border);
+    background-image: linear-gradient(var(--surface-2) 1px, transparent 1px); background-size: 100% 25%; }
+.bar-group { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 100%; cursor: default; border-radius: 8px; }
+.bar-group:hover, .bar-group:focus-visible { background: rgba(0, 108, 73, .05); }
+.bar { width: min(22px, 40%); border-radius: 4px 4px 0 0; min-height: 2px; transition: height .4s ease; }
+.bar.in { background: #07a75c; }
+.bar.out { background: #ba1a1a; }
+.bar-label { position: absolute; bottom: -26px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--muted); }
+.bar-chart + .chart-tip { margin-top: 0; }
+.chart-tip { position: fixed; z-index: 1500; pointer-events: none; padding: 10px 12px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; box-shadow: var(--shadow-lg); }
+.chart-tip b { display: block; margin-bottom: 2px; }
+.card .bar-chart { margin-bottom: 30px; }
 
-                <!-- Thẻ Chi tiêu -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3>Tổng chi tiêu</h3>
-                        <span class="tag red">-8% kiểm soát tốt</span>
-                    </div>
-                    <div class="card-value red">7.850.000 <span>VNĐ</span></div>
-                    <p class="card-desc">Đã dùng 62.8% định mức ngân sách tháng 10</p>
-                    <div class="progress-bar"><div class="progress" style="width: 62.8%; background: #dc2626;"></div></div>
-                </div>
+/* ---------- Hạng mục ---------- */
+.cat-list { display: flex; flex-direction: column; gap: 14px; }
+.cat-list li { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; column-gap: 12px; row-gap: 4px; }
+.cat-list .emoji { grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); font-size: 18px; }
+.cat-list .name { font-size: 14px; font-weight: 600; }
+.cat-list .amt { font-size: 14px; font-weight: 600; text-align: right; }
+.cat-list .progress { grid-column: 2 / 4; height: 6px; }
+.cat-list .progress span { background: var(--ink); }
+.cat-list li.empty-state, .recent-list li.empty-state { display: block; padding: 28px 12px; border-top: 0; }
 
-                <!-- Thẻ Số dư -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3>Số dư khả dụng</h3>
-                        <span class="tag green">An Toàn</span>
-                    </div>
-                    <div class="card-value">4.650.000 <span>VNĐ</span></div>
-                    <p class="card-desc">Sẵn sàng phân bổ tiết kiệm hoặc quỹ dự phòng</p>
-                </div>
-            </section>
+/* ---------- Giao dịch gần đây ---------- */
+.recent-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+.recent-list li:first-child { border-top: 0; padding-top: 0; }
+.recent-list .emoji { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); font-size: 18px; flex-shrink: 0; }
+.recent-list .info { flex: 1; min-width: 0; }
+.recent-list .info strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recent-list .info small { font-size: 12px; color: var(--subtle); }
+.recent-list b { white-space: nowrap; font-size: 14px; }
 
-            <!-- Khối Ghi chép và Phân bổ dòng tiền -->
-            <section class="main-widgets">
-                
-                <!-- Widget Trái: Form ghi chép -->
-                <div class="widget ghi-chep-widget">
-                    <div class="widget-header">
-                        <h3>Ghi chép mới</h3>
-                        <span class="badge">Thao tác nhanh</span>
-                    </div>
-                    <form class="ghi-chep-form">
-                        <div class="form-group">
-                            <label>Số tiền giao dịch</label>
-                            <input type="text" placeholder="50.000">
-                        </div>
-                        <div class="form-group">
-                            <label>Danh mục giao dịch</label>
-                            <select>
-                                <option>Chi cố định (Tiền trọ, Học phí...)</option>
-                                <option>Ăn uống</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Nội dung ghi chú</label>
-                            <textarea placeholder="Nhập chi tiết giao dịch..." rows="2"></textarea>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Ngày thực hiện</label>
-                                <input type="date">
-                            </div>
-                            <div class="form-group">
-                                <label>Phương thức ví</label>
-                                <select><option>Vietcombank</option></select>
-                            </div>
-                        </div>
-                        <button type="button" class="btn-dark full-width">+ Thêm giao dịch</button>
-                    </form>
-                </div>
+/* ---------- Mục tiêu tiết kiệm ---------- */
+.goal-card { display: flex; flex-direction: column; text-align: center; }
+.goal-name { font-weight: 700; color: var(--ink); }
+.goal-ring { --p: 0; position: relative; width: 150px; height: 150px; margin: 18px auto; border-radius: 50%;
+    background: conic-gradient(var(--primary) calc(var(--p) * 1%), var(--surface-2) 0); display: grid; place-items: center; }
+.goal-ring::before { content: ''; position: absolute; inset: 14px; border-radius: 50%; background: var(--surface); }
+.goal-ring span { position: relative; font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--ink); }
+.goal-desc { font-size: 14px; margin-bottom: 16px; flex: 1; }
 
-                <!-- Widget Phải: Phân bổ (Đơn giản hóa biểu đồ tròn thành thanh tiến trình) -->
-                <div class="widget phan-bo-widget">
-                    <div class="widget-header">
-                        <h3>Phân bổ dòng tiền</h3>
-                        <span class="badge">Tháng này</span>
-                    </div>
-                    <p class="desc">Mô hình phân bổ tài chính sinh viên 50 - 30 - 20</p>
-                    
-                    <div class="total-spent">
-                        <h4>TỔNG ĐÃ CHI</h4>
-                        <div class="amount">7.850.000 ₫</div>
-                    </div>
-
-                    <div class="budget-items">
-                        <div class="budget-item">
-                            <div class="budget-title"><span>Thiết yếu (Trọ, Ăn)</span> <strong>50%</strong></div>
-                            <div class="progress-bar"><div class="progress" style="width: 80%; background: #0f172a;"></div></div>
-                        </div>
-                        <div class="budget-item">
-                            <div class="budget-title"><span>Tích lũy & Mục tiêu</span> <strong>30%</strong></div>
-                            <div class="progress-bar"><div class="progress" style="width: 40%; background: #07a75c;"></div></div>
-                        </div>
-                        <div class="budget-item">
-                            <div class="budget-title"><span>Giải trí & Bản thân</span> <strong>20%</strong></div>
-                            <div class="progress-bar"><div class="progress" style="width: 90%; background: #8b5cf6;"></div></div>
-                        </div>
-                    </div>
-                    
-                    <div class="alert-box success">
-                        <strong>Bạn đang duy trì tỷ lệ 50-30-20 rất chuẩn xác!</strong>
-                        <p>Giữ vững phong độ này thêm 3 tháng để hoàn thành Quỹ Dự phòng.</p>
-                    </div>
-                </div>
-            </section>
-
-        </main>
-    </div>
-</body>
-</html>
+@media (max-width: 1100px) {
+    .widgets, .widgets-wide { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+    .onb-steps { grid-template-columns: 1fr; }
+    .onb-steps li { flex-direction: row; align-items: center; }
+}
+@media (max-width: 640px) {
+    .page-actions { width: 100%; }
+    .page-actions > * { flex: 1 1 auto; }
+    .bar-chart { height: 200px; gap: 4px; }
+    .onb-steps li { flex-wrap: wrap; column-gap: 12px; }
+    .onb-steps li > div { flex: 1 1 calc(100% - 46px); }
+    .onb-steps li > .btn { margin-left: 42px; }
+    .notice-actions { width: 100%; }
+    .notice-actions .btn { flex: 1 1 auto; }
+}

@@ -15,6 +15,15 @@
 .danger-zone .data-actions { margin-top: 0; }
 :target { box-shadow: 0 0 0 3px rgba(0, 108, 73, .25); }
 
+/* ---------- Gói dịch vụ & thanh toán ---------- */
+#goi-dich-vu { scroll-margin-top: calc(var(--header-h) + 16px); }
+.plan-summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 16px; border-radius: 14px; background: var(--surface-2); }
+.plan-summary strong { font-family: var(--font-head); font-size: 18px; color: var(--ink); }
+.plan-summary p { font-size: 14px; max-width: 620px; }
+.plan-summary .data-actions { margin-top: 0; }
+.pay-table code { font-size: 12.5px; color: var(--muted); }
+#payEmpty { padding: 24px 16px; }
+
 @media (max-width: 1000px) {
     .settings-grid { grid-template-columns: 1fr; }
 }

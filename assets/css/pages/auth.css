@@ -41,13 +41,8 @@
 .label-row a { font-size: 13px; font-weight: 600; color: var(--primary); }
 .demo-line { margin-top: 14px; font-size: 12.5px; text-align: center; }
 .demo-line a, .link-btn { color: var(--primary); font-weight: 600; text-decoration: underline; font-size: inherit; }
-.plan-note { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--info-50); color: var(--info); font-size: 13px; }
-
-.form-alert { display: none; padding: 10px 12px; margin-bottom: 14px; border-radius: 10px; font-size: 13.5px; }
-.form-alert.show { display: block; }
-.form-alert.error { background: var(--danger-50); color: var(--danger); }
-.form-alert.success { background: var(--primary-50); color: var(--primary); }
-.form-alert.info { background: var(--info-50); color: var(--info); }
+.plan-note { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: var(--info-50); color: var(--info); font-size: 13px; }
+.remember { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
 @media (max-width: 480px) {
     .auth-card { padding: 26px 20px; }
