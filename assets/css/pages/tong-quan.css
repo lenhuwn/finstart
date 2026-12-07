@@ -1,6 +1,6 @@
 /* =====================================================================
    TRANG: TỔNG QUAN (pages/app/tong-quan.html)
-   ===================================================================== */
+*/
 .greeting { font-weight: 600; color: var(--primary); margin-bottom: 4px; }
 .page-head h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .page-actions .select { width: auto; min-height: 42px; border-radius: var(--radius-pill); }
