@@ -3,18 +3,14 @@
     const FS = window.FS;
     const posts = FS.POSTS.slice().sort((a, b) => b.date.localeCompare(a.date));
     const params = new URLSearchParams(location.search);
-    let cat = FS.CATS[params.get('cat')] || params.get('cat') === 'jelb' ? params.get('cat') : 'all';
+    const catParam = params.get('cat');
+    let cat = catParam === 'jelb' || FS.CATS[catParam] ? catParam : 'all';   // chỉ nhận danh mục có thật
     let jelbExpanded = false;
     let keyword = params.get('q') || '';
 
     const $ = id => document.getElementById(id);
     const esc = FS.escape;
-    const norm = s => String(s)
-    .toLowerCase()
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd');
+    const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
     function card(p) {
         return `<article class="post-card">
@@ -28,7 +24,7 @@
           </article>`;
     }
 
-    /* Tin từ Tạp chí Kinh tế - Luật và Ngân hàng */
+    /* Tin từ Tạp chí Kinh tế - Luật và Ngân hàng  */
     const timeAgo = iso => {
         const mins = Math.round((Date.now() - new Date(iso)) / 60000);
         if (mins < 1) return 'vừa xong';
