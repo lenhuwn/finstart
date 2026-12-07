@@ -185,8 +185,7 @@
         el.innerHTML =
             '<button class="icon-btn sidebar-toggle" type="button" aria-label="Mở menu">' + FS.icon('menu') + '</button>' +
             '<form class="search-box" role="search" action="' + P.history + '">' + FS.icon('search') +
-            '<input class="input" type="search" name="q" placeholder="Tìm khoản chi, ghi chú..." aria-label="Tìm giao dịch"></form>' +
-            '<div class="topbar-right">' +
+            '<input class="input" type="search" name="q" placeholder="Tìm giao dịch, ghi chú..." aria-label="Tìm kiếm lịch sử giao dịch"></form>' +            '<div class="topbar-right">' +
             '<span class="status-pill"><i class="dot"></i>' + semester() + ' • Đang hoạt động</span>' +
             '<button class="icon-btn bell" type="button" aria-label="Thông báo" aria-expanded="false">' + FS.icon('bell') + (notes.length ? '<i class="bell-dot"></i>' : '') + '</button>' +
             '<a href="' + P.settings + '" class="avatar" title="' + FS.escape(me.name) + '">' + initial(me.name) + '</a>' +
