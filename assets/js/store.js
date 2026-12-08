@@ -6,8 +6,7 @@
 import { auth, googleProvider, db } from './firebase-config.js';
 import {
     signInWithPopup,
-    signOut,
-    onAuthStateChanged
+    signOut
 } from 'https://www.gstatic.com/firebasejs/10.14.0/firebase-auth.js';
 import {
     doc,
@@ -47,7 +46,23 @@ import {
         pro:    { id: 'pro',    name: 'FinStart PRO',       short: 'PRO',        price: 23200 },
         expert: { id: 'expert', name: 'Gói Chuyên sâu',     short: 'Chuyên sâu', price: 79200 }
     };
+    FS.PLAN_LABELS = {
+        free: 'Sinh viên Khởi đầu (Free)',
+        pro: 'FinStart PRO',
+        expert: 'Gói Chuyên sâu (Mentor AI)'
+    };
     FS.plan = id => FS.PLANS[id] || FS.PLANS.free;
+    FS.currentPlan = function () {
+        const me = FS.auth && FS.auth.current ? FS.auth.current() : null;
+        return (me && me.plan) || 'free';
+    };
+    FS.isPro = function () {
+        const p = FS.currentPlan();
+        return p === 'pro' || p === 'expert';
+    };
+    FS.isExpert = function () {
+        return FS.currentPlan() === 'expert';
+    };
 
     FS.NEW_CASH = '__new_cash__';
     FS.MAX_AMOUNT = 10e9;
@@ -127,6 +142,17 @@ import {
         return d;
     }
 
+    function consumePendingPlan() {
+        try {
+            const p = window.sessionStorage.getItem('fs_pending_plan');
+            if (p && ['free', 'pro', 'expert'].includes(p)) {
+                window.sessionStorage.removeItem('fs_pending_plan');
+                return p;
+            }
+        } catch (e) { /* bỏ qua */ }
+        return null;
+    }
+
     FS.fmt = {
         money(n) { return Math.round(Number(n) || 0).toLocaleString('vi-VN') + ' đ'; },
         signed(n, type) {
@@ -183,11 +209,23 @@ import {
 
     FS.escape = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    /* ========== KẾT NỐI ĐỒNG BỘ CLOUD FIRESTORE ========== */
-    // Chuẩn hóa email thành document ID an toàn cho Firestore
+    /* ========== KẾT NỐI ĐỒNG BỘ CLOUD FIRESTORE (CÓ TIMEOUT CHỐNG LAG) ========== */
     const cloudDocId = email => String(email || '').trim().toLowerCase().replace(/[^a-z0-9@._-]/g, '_');
 
-    // Đẩy toàn bộ hồ sơ + dữ liệu giao dịch của user lên Firestore
+    function withTimeout(promise, ms) {
+        return Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Cloud timeout')), ms))
+        ]);
+    }
+
+    let pushTimer = null;
+    function scheduleCloudPush(userObj, financialData) {
+        if (!userObj || userObj.guest || userObj.id === 'demo') return;
+        clearTimeout(pushTimer);
+        pushTimer = setTimeout(() => { pushUserToCloud(userObj, financialData); }, 400);
+    }
+
     async function pushUserToCloud(userObj, financialData) {
         if (!userObj || userObj.guest || userObj.id === 'demo') return;
         const docId = cloudDocId(userObj.email);
@@ -198,21 +236,20 @@ import {
                 updatedAt: new Date().toISOString()
             };
             if (financialData) payload.data = financialData;
-            await setDoc(doc(db, 'finstart_users', docId), payload, { merge: true });
+            await withTimeout(setDoc(doc(db, 'finstart_users', docId), payload, { merge: true }), 4000);
         } catch (err) {
-            console.warn('[FinStart Cloud] Lỗi đồng bộ lên Firestore:', err);
+            console.warn('[FinStart Cloud] Bỏ qua đồng bộ lên Firestore:', err.message || err);
         }
     }
 
-    // Kéo hồ sơ + dữ liệu giao dịch từ Firestore về trình duyệt hiện tại
     async function pullUserFromCloud(email) {
         const docId = cloudDocId(email);
         if (!docId) return null;
         try {
-            const snap = await getDoc(doc(db, 'finstart_users', docId));
+            const snap = await withTimeout(getDoc(doc(db, 'finstart_users', docId)), 3000);
             return snap.exists() ? snap.data() : null;
         } catch (err) {
-            console.warn('[FinStart Cloud] Lỗi tải từ Firestore:', err);
+            console.warn('[FinStart Cloud] Bỏ qua tải từ Firestore:', err.message || err);
             return null;
         }
     }
@@ -227,7 +264,7 @@ import {
             if (!u) return null;
             Object.assign(u, changes);
             write(KEY_USERS, users);
-            pushUserToCloud(u, null); // Đồng bộ thông tin hồ sơ/gói lên Cloud
+            scheduleCloudPush(u, null);
             return u;
         },
 
@@ -235,13 +272,15 @@ import {
             email = String(email).trim().toLowerCase();
             if (this.users().some(u => u.email === email)) throw new Error('Email này đã được đăng ký. Hãy đăng nhập.');
 
-            // Kiểm tra trên Cloud xem email này đã từng đăng ký ở máy khác chưa
             const cloudRecord = await pullUserFromCloud(email);
             if (cloudRecord && cloudRecord.profile) {
                 throw new Error('Email này đã được đăng ký trên hệ thống. Hãy chuyển sang tab Đăng nhập.');
             }
 
             const salt = FS.uid();
+            const pendingPlan = consumePendingPlan();
+            const now = new Date();
+            const hasPaidPlan = pendingPlan && pendingPlan !== 'free' && FS.PLANS[pendingPlan];
             const user = {
                 id: FS.uid(),
                 name: String(name).trim(),
@@ -249,33 +288,38 @@ import {
                 school: String(school || '').trim(),
                 salt,
                 passHash: await hashPassword(password, salt),
-                plan: 'free',
+                plan: hasPaidPlan ? pendingPlan : 'free',
+                planStartedAt: hasPaidPlan ? now.toISOString() : null,
+                planExpiresAt: hasPaidPlan ? addMonths(now, 1).toISOString() : null,
                 payments: [],
-                createdAt: new Date().toISOString()
+                createdAt: now.toISOString()
             };
             const initialData = sampleData ? buildSampleData() : emptyData();
-            const users = this.users();
-            write(KEY_USERS, users.concat(user));
+            write(KEY_USERS, this.users().concat(user));
             write(dataKey(user.id), initialData);
             this._startSession(user.id, true);
 
-            // Lưu tài khoản mới lên Cloud Firestore
-            await pushUserToCloud(user, initialData);
+            pushUserToCloud(user, initialData);
             return user;
         },
 
         async login(email, password, remember) {
             email = String(email).trim().toLowerCase();
             let user = this.users().find(u => u.email === email);
+            const pendingPlan = consumePendingPlan();
 
-            // Luôn ưu tiên kiểm tra dữ liệu mới nhất từ Cloud (giúp đăng nhập được trên máy mới / tên miền mới)
             const cloudRecord = await pullUserFromCloud(email);
             if (cloudRecord && cloudRecord.profile) {
                 const cloudUser = cloudRecord.profile;
                 if ((await hashPassword(password, cloudUser.salt)) !== cloudUser.passHash) {
                     throw new Error('Mật khẩu không đúng.');
                 }
-                // Cập nhật hồ sơ và dữ liệu tài chính từ Cloud về máy hiện tại
+                if (pendingPlan && pendingPlan !== 'free' && FS.PLANS[pendingPlan]) {
+                    const now = new Date();
+                    cloudUser.plan = pendingPlan;
+                    cloudUser.planStartedAt = now.toISOString();
+                    cloudUser.planExpiresAt = addMonths(now, 1).toISOString();
+                }
                 const others = this.users().filter(u => u.email !== email);
                 write(KEY_USERS, others.concat(cloudUser));
                 if (cloudRecord.data) {
@@ -285,22 +329,27 @@ import {
                 return cloudUser;
             }
 
-            // Dự phòng nếu chưa có trên Cloud (ví dụ tài khoản demo hoặc offline)
             if (!user) throw new Error('Không tìm thấy tài khoản với email này.');
             if ((await hashPassword(password, user.salt)) !== user.passHash) throw new Error('Mật khẩu không đúng.');
             this._startSession(user.id, remember);
-            // Đẩy dữ liệu local lên Cloud cho lần sau
+            if (pendingPlan && pendingPlan !== 'free' && FS.PLANS[pendingPlan]) {
+                const now = new Date();
+                user = this._patch(user.id, {
+                    plan: pendingPlan,
+                    planStartedAt: now.toISOString(),
+                    planExpiresAt: addMonths(now, 1).toISOString()
+                }) || user;
+            }
             pushUserToCloud(user, read(dataKey(user.id), emptyData()));
             return user;
         },
 
-        // Đăng nhập nhanh bằng tài khoản Google (Firebase Auth)
         async loginWithGoogle() {
             const result = await signInWithPopup(auth, googleProvider);
             const gUser = result.user;
             const email = String(gUser.email).trim().toLowerCase();
+            const pendingPlan = consumePendingPlan();
 
-            // Kiểm tra xem tài khoản Google này đã từng có dữ liệu trên Cloud chưa
             const cloudRecord = await pullUserFromCloud(email);
             let user;
             if (cloudRecord && cloudRecord.profile) {
@@ -309,7 +358,6 @@ import {
                     write(dataKey(user.id), normalize(cloudRecord.data));
                 }
             } else {
-                // Lần đầu đăng nhập bằng Google -> tạo hồ sơ mới
                 user = this.users().find(u => u.email === email) || {
                     id: gUser.uid,
                     name: gUser.displayName || email.split('@')[0],
@@ -322,7 +370,14 @@ import {
                 };
                 const initData = read(dataKey(user.id), emptyData());
                 write(dataKey(user.id), initData);
-                await pushUserToCloud(user, initData);
+                pushUserToCloud(user, initData);
+            }
+
+            if (pendingPlan && pendingPlan !== 'free' && FS.PLANS[pendingPlan]) {
+                const now = new Date();
+                user.plan = pendingPlan;
+                user.planStartedAt = now.toISOString();
+                user.planExpiresAt = addMonths(now, 1).toISOString();
             }
 
             const others = this.users().filter(u => u.email !== email);
@@ -339,6 +394,7 @@ import {
 
         startGuest() {
             this.logout();
+            consumePendingPlan();
             write(dataKey(GUEST_ID), buildSampleData(), SESSION);
             write(KEY_SESSION, { userId: GUEST_ID, guest: true, name: 'Khách', school: 'Chế độ dùng thử', at: Date.now() }, SESSION);
         },
@@ -440,6 +496,7 @@ import {
                 planExpiresAt: addMonths(renew ? new Date(me.planExpiresAt) : now, 1).toISOString(),
                 payments: (me.payments || []).concat(record)
             });
+            document.dispatchEvent(new CustomEvent('fs:change'));
             return record;
         },
 
@@ -447,6 +504,7 @@ import {
             const me = this.current();
             if (!me || me.guest) return;
             this._patch(me.id, { plan: 'free', planStartedAt: null, planExpiresAt: null });
+            document.dispatchEvent(new CustomEvent('fs:change'));
         },
 
         syncPlan() {
@@ -512,9 +570,8 @@ import {
             const ok = write(dataKey(me.id), normalized, storeOf(me));
             if (!ok && FS.toast) FS.toast('Không lưu được dữ liệu – bộ nhớ trình duyệt đã đầy hoặc bị chặn.', 'error');
 
-            // Tự động đồng bộ ngầm lên Cloud Firestore mỗi khi dữ liệu thay đổi
             if (!me.guest && me.id !== 'demo') {
-                pushUserToCloud(me, normalized);
+                scheduleCloudPush(me, normalized);
             }
 
             document.dispatchEvent(new CustomEvent('fs:change'));
@@ -548,6 +605,9 @@ import {
         saveAccount(acc) {
             const d = this.load();
             if (!acc.id) delete acc.id;
+            if (!acc.id && !FS.isPro() && d.accounts.length >= 3) {
+                throw new Error('Gói Free chỉ tạo tối đa 3 ví/tài khoản. Nâng cấp lên FinStart PRO để tạo không giới hạn!');
+            }
             if (acc.id) d.accounts = d.accounts.map(a => (a.id === acc.id ? Object.assign({}, a, acc) : a));
             else d.accounts.push(Object.assign({ id: FS.uid(), status: 'Đang hoạt động', inReport: true }, acc));
             return this.save(d);
@@ -571,11 +631,21 @@ import {
             tx.amount = Math.abs(Math.round(Number(tx.amount) || 0));
             tx.accountId = resolveAccount(d, tx.accountId);
             if (!tx.id) delete tx.id;
+            if (!tx.id && !FS.isPro()) {
+                const ym = (tx.date || FS.fmt.today()).slice(0, 7);
+                const countInMonth = d.transactions.filter(t => (t.date || '').slice(0, 7) === ym).length;
+                if (countInMonth >= 30) {
+                    throw new Error('Gói Free giới hạn 30 giao dịch/tháng. Nâng cấp FinStart PRO để ghi chép không giới hạn!');
+                }
+            }
             if (tx.id) d.transactions = d.transactions.map(t => (t.id === tx.id ? Object.assign({}, t, tx) : t));
             else d.transactions.push(Object.assign({ id: FS.uid(), time: FS.fmt.now(), createdAt: Date.now() }, tx));
             return this.save(d);
         },
         saveMany(list) {
+            if (!FS.isPro()) {
+                throw new Error('Tính năng Ghi chép hàng loạt chỉ dành cho gói FinStart PRO trở lên!');
+            }
             const d = this.load();
             list.forEach(tx => d.transactions.push(Object.assign({ id: FS.uid(), time: FS.fmt.now(), createdAt: Date.now() }, tx,
                 { amount: Math.abs(Math.round(tx.amount)), accountId: resolveAccount(d, tx.accountId) })));
@@ -727,7 +797,16 @@ import {
         }));
     }
 
+    function requireProExport() {
+        if (FS.isPro()) return true;
+        const msg = 'Tính năng xuất báo cáo CSV/Excel chỉ dành cho gói FinStart PRO trở lên!';
+        if (typeof FS.toast === 'function') FS.toast(msg, 'error');
+        else alert(msg);
+        return false;
+    }
+
     FS.exportCSV = function (list, filename) {
+        if (!requireProExport()) return;
         const rows = txRows(list);
         const esc = v => '"' + String(v).replace(/"/g, '""') + '"';
         const csv = [HEAD.map(esc).join(',')].concat(rows.map(r => HEAD.map(h => esc(r[h])).join(','))).join('\r\n');
@@ -735,6 +814,7 @@ import {
     };
 
     FS.exportExcel = function (list, filename) {
+        if (!requireProExport()) return;
         const rows = txRows(list);
         const asText = ['Ngày', 'Giờ'];
         const cell = (h, v) => '<td' + (asText.includes(h) ? ' style="mso-number-format:\'\\@\'"' : '') + '>' + FS.escape(v) + '</td>';
@@ -746,7 +826,6 @@ import {
     };
 
     /* ========== 8. TỰ ĐỘNG ĐỒNG BỘ KHI MỞ TRANG ========== */
-    // Khi người dùng mở web ở tab/thiết bị khác mà đang có phiên đăng nhập, tự động kéo bản mới nhất từ Cloud
     const initialUser = FS.auth.current();
     if (initialUser && !initialUser.guest && initialUser.id !== 'demo') {
         pullUserFromCloud(initialUser.email).then(cloudRecord => {
