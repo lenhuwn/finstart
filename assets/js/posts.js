@@ -44,6 +44,6 @@ window.FS.POSTS = [
         title: 'Cách săn học bổng toàn phần đại học cho sinh viên',
         excerpt: 'Chuẩn bị hồ sơ, viết bài luận và lên lịch nộp đơn – lộ trình 6 tháng giúp bạn tăng cơ hội nhận học bổng.',
         author: 'Ban biên tập FinStart', date: '2026-10-27', read: 6,
-        image: 'https://thanhdo.edu.vn/wp-content/uploads/2025/07/san-hoc-bong-toan-phan-1.jpg'
+        image: 'https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/cach_san_hoc_bong_dai_hoc_cover_0e3a9991f1.png'
     }
 ];
