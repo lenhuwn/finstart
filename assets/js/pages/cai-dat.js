@@ -1,7 +1,3 @@
-/* =====================================================================
-   TRANG: CÀI ĐẶT – hồ sơ, ngân sách, mật khẩu, sao lưu, gói & thanh toán,
-   xóa tài khoản
-   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -77,6 +73,16 @@
         pf.elements[name].setAttribute('aria-invalid', String(!!msg));
         return !msg;
     }
+    // Nút "Hiện / Ẩn" mật khẩu
+    pf.addEventListener('click', e => {
+        const b = e.target.closest('[data-toggle-pass]'); if (!b) return;
+        const input = b.parentElement.querySelector('input');
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        b.textContent = show ? 'Ẩn' : 'Hiện';
+        b.setAttribute('aria-pressed', String(show));
+        b.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
     pf.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) setError(e.target.name, ''); });
     pf.addEventListener('submit', async e => {
         e.preventDefault();
@@ -244,7 +250,9 @@
         $('planDesc').textContent = isGuest
             ? 'Tạo tài khoản để nâng cấp gói và lưu lịch sử thanh toán.'
             : paid
-                ? 'Kích hoạt ngày ' + dmy(me.planStartedAt) + ' · hiệu lực đến ' + dmy(me.planExpiresAt) + '. Hết hạn mà chưa gia hạn, tài khoản tự về gói miễn phí.'
+                ? (me.planExpiresAt
+                    ? 'Kích hoạt ngày ' + dmy(me.planStartedAt) + ' · hiệu lực đến ' + dmy(me.planExpiresAt) + '. Hết hạn mà chưa gia hạn, tài khoản tự về gói miễn phí.'
+                    : 'Gói đang hoạt động.')
                 : 'Ghi chép thu chi không giới hạn và quản lý ví cơ bản. Nâng cấp để dùng các tính năng AI nâng cao.';
         const up = $('planUpgradeBtn');
         if (isGuest) { up.textContent = 'Tạo tài khoản'; up.href = '../dang-nhap.html?tab=register'; up.dataset.action = 'leave-guest'; }
@@ -252,7 +260,15 @@
         else { up.textContent = 'Nâng cấp gói'; up.href = '../san-pham.html#bang-gia'; }
         $('planCancelBtn').hidden = !paid;
 
-        const pays = (me.payments || []).slice().reverse();
+        // Gộp biên lai trong hồ sơ + biên lai cũ (bản trước lưu trong dữ liệu ví), mới nhất lên đầu
+        const legacy = (FS.db.view().payments || []).map(p => Object.assign({}, p, {
+            paidAt: p.paidAt || (p.date ? p.date + 'T' + (p.time || '00:00') : ''),
+            detail: p.detail || p.method
+        }));
+        const seen = new Set();
+        const pays = (me.payments || []).concat(legacy)
+            .filter(p => p && !seen.has(p.id) && seen.add(p.id))
+            .sort((a, b) => String(b.paidAt).localeCompare(String(a.paidAt)));
         $('payRows').innerHTML = pays.map(p => `<tr>
             <td><code>${FS.escape(p.id)}</code></td>
             <td>${FS.fmt.dateTime(p.paidAt)}</td>
