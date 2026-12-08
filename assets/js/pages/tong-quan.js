@@ -1,7 +1,3 @@
-/* =====================================================================
-   TRANG: TỔNG QUAN – số liệu tháng, Mentor AI (Gói Chuyên sâu),
-   ghi chép nhanh, 50/30/20, biểu đồ 6 tháng, hạng mục, mục tiêu
-   ===================================================================== */
 (function () {
     'use strict';
     const FS = window.FS;
@@ -207,7 +203,7 @@
         if (isNaN(amount) || amount <= 0) { FS.toast('Vui lòng nhập số tiền hợp lệ.', 'error'); qf.amount.focus(); return; }
         if (!qf.accountId.value) { FS.toast('Hãy tạo tài khoản / ví trước.', 'error'); return; }
         try {
-            FS.db.saveTx({ type: qType, amount, category: qf.category.value, accountId: qf.accountId.value, note: qf.note.value.trim(), date: qf.date.value || FS.fmt.today(), time: FS.fmt.now() });
+            if (!FS.db.saveTx({ type: qType, amount, category: qf.category.value, accountId: qf.accountId.value, note: qf.note.value.trim(), date: qf.date.value || FS.fmt.today(), time: FS.fmt.now() })) return;
         } catch (err) {
             FS.toast(err.message, 'error');
             return;
