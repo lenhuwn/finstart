@@ -8,12 +8,27 @@ window.FS_JELB = {
     "feed": "https://jelb.hvnh.edu.vn/index.php/jelb/gateway/plugin/WebFeedGatewayPlugin/atom"
   },
   "issue": {
-    "title": "Tập 28 Số 14 (2026)",
+    "title": "Tập 28 Số 15 (2026)",
     "url": "https://jelb.hvnh.edu.vn/index.php/jelb/issue/current",
-    "cover": "https://jelb.hvnh.edu.vn/public/journals/2/cover_issue_203_vi_VN.jpg"
+    "cover": "https://jelb.hvnh.edu.vn/public/journals/2/cover_issue_205_vi_VN.jpg"
   },
-  "fetchedAt": "2026-11-18T12:59:11.824Z",
+  "fetchedAt": "2026-12-11T10:11:12.792Z",
   "items": [
+    {
+      "id": "976",
+      "title": "Pháp luật về kiểm soát dark patterns trong hoạt động thương mại điện tử của Hàn Quốc - Kinh nghiệm cho Việt Nam",
+      "authors": [
+        "Nguyễn Thị Hương Loan",
+        "Nguyễn Ngọc Minh",
+        "Nguyễn Thị Thu Thủy",
+        "Trần Nguyễn Quỳnh Trâm"
+      ],
+      "summary": "Trong hoạt động thương mại điện tử, dark patterns đặt ra thách thức pháp lý đối với việc bảo vệ quyền tự chủ của người tiêu dùng. Bài viết phân tích cơ chế kiểm soát dark patterns trong pháp luật Hàn Quốc, đối chiếu với pháp luật Việt Nam. Nghiên cứu sử dụng phương pháp phân tích, tổng hợp và so sánh luật học để đánh…",
+      "published": null,
+      "updated": "2026-11-07T15:23:57+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/976",
+      "issue": "Tập 28 Số 15 (2026)"
+    },
     {
       "id": "6888",
       "title": "Phát triển chương trình đào tạo tại Học viện Ngân hàng: Mở rộng quy mô gắn liền với nâng cao chất lượng và giá trị đào tạo",
@@ -54,6 +69,18 @@ window.FS_JELB = {
       "issue": "Tập 28 Số 14 (2026)"
     },
     {
+      "id": "5046",
+      "title": "Công bố vốn con người và phản ứng giá cổ phiếu trước các cú sốc hệ thống",
+      "authors": [
+        "Trần Sơn Tùng"
+      ],
+      "summary": "Nghiên cứu xem xét mối liên hệ giữa công bố vốn con người (HCD) trong báo cáo thường niên và phản ứng giá cổ phiếu trước các cú sốc hệ thống, sử dụng 1.498 quan sát doanh nghiệp-sự kiện của 287 doanh nghiệp phi tài chính trên HOSE qua bảy cú sốc. Chúng tôi sử dụng phương pháp nghiên cứu sự kiện kết hợp hiệu ứng cố…",
+      "published": null,
+      "updated": "2026-10-27T08:35:56+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/5046",
+      "issue": "Tập 28 Số 15 (2026)"
+    },
+    {
       "id": "6875",
       "title": "Thay đổi trong khuôn khổ pháp luật về giáo dục và yêu cầu đặt ra đối với quản trị đại học Việt Nam giai đoạn 2025- 2026",
       "authors": [
@@ -91,6 +118,22 @@ window.FS_JELB = {
       "issue": "Tập 28 Số 14 (2026)"
     },
     {
+      "id": "6771",
+      "title": "Tham gia và nâng cấp trong chuỗi giá trị toàn cầu: Khoảng cách giữa doanh nghiệp trong nước và doanh nghiệp FDI tại Việt Nam",
+      "authors": [
+        "PGS, TS Đào Ngọc Tiến",
+        "TS Vũ Huyền Phương",
+        "TS Đoàn Quang Hưng",
+        "TS Chu Thị Mai Phương",
+        "TS Vũ Thị Phương Mai"
+      ],
+      "summary": "Nghiên cứu đánh giá mức độ tham gia và nâng cấp trong chuỗi giá trị toàn cầu (GVC) của doanh nghiệp Việt Nam giai đoạn 2020- 2025, tập trung vào khoảng cách giữa doanh nghiệp trong nước và doanh nghiệp FDI, dựa trên dữ liệu Điều tra doanh nghiệp khớp nối với kim ngạch xuất nhập khẩu từng doanh nghiệp. Năm 2024, chưa…",
+      "published": null,
+      "updated": "2026-10-14T02:57:18+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/6771",
+      "issue": "Tập 28 Số 15 (2026)"
+    },
+    {
       "id": "5075",
       "title": "Năng lực số, giá trị số được hiện thực hóa và năng lực cạnh tranh doanh nghiệp: Tiếp cận cấu hình fsQCA từ sáu địa phương tại Việt Nam",
       "authors": [
@@ -126,6 +169,20 @@ window.FS_JELB = {
       "updated": "2026-09-23T03:59:59+07:00",
       "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/5049",
       "issue": "Tập 28 Số 13 (2026)"
+    },
+    {
+      "id": "5033",
+      "title": "Phong cách lãnh đạo và hành vi xanh của nhân viên: Vai trò trung gian của môi trường tâm lý xanh và cam kết môi trường",
+      "authors": [
+        "Thạc sĩ Trịnh Văn Phụ",
+        "Lê Mai Hải",
+        "Ngô Minh Hải"
+      ],
+      "summary": "Nghiên cứu nhằm kiểm định ảnh hưởng của phong cách lãnh đạo chuyển đổi xanh và phong cách lãnh đạo phục vụ đến hành vi xanh của nhân viên, đồng thời xem xét vai trò trung gian nối tiếp của môi trường tâm lý xanh và cam kết môi trường trong các doanh nghiệp vận tải hành khách tại Thành phố Hồ Chí Minh. Lý thuyết học…",
+      "published": null,
+      "updated": "2026-09-15T09:55:17+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/5033",
+      "issue": "Tập 28 Số 15 (2026)"
     },
     {
       "id": "940",
@@ -179,6 +236,18 @@ window.FS_JELB = {
       "issue": "Tập 28 Số 13 (2026)"
     },
     {
+      "id": "969",
+      "title": "Các nhân tố ảnh hưởng đến quyết định tham gia bảo hiểm nông nghiệp trong chăn nuôi trâu, bò của hộ nông dân tại thành phố Hà Nội",
+      "authors": [
+        "Nguyễn Bá Huân"
+      ],
+      "summary": "Trong bối cảnh mức độ tham gia bảo hiểm nông nghiệp trong chăn nuôi tại Việt Nam còn hạn chế, nghiên cứu phân tích các nhân tố ảnh hưởng đến quyết định tham gia bảo hiểm nông nghiệp trong chăn nuôi trâu, bò của hộ nông dân tại thành phố Hà Nội. Dữ liệu khảo sát 380 hộ được phân tích bằng mô hình hồi quy Binary…",
+      "published": null,
+      "updated": "2026-08-11T08:08:36+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/969",
+      "issue": "Tập 28 Số 15 (2026)"
+    },
+    {
       "id": "968",
       "title": "Tác động của tiền kỹ thuật số đến an toàn hệ thống ngân hàng thương mại: Khung phân tích và hàm ý chính sách cho Việt Nam",
       "authors": [
@@ -189,6 +258,21 @@ window.FS_JELB = {
       "updated": "2026-08-05T03:34:31+07:00",
       "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/968",
       "issue": "Tập 28 Số 13 (2026)"
+    },
+    {
+      "id": "983",
+      "title": "Tác động của rủi ro địa chính trị đến tăng trưởng kinh tế tại Châu Á-Thái Bình Dương",
+      "authors": [
+        "Trương Thanh Huyền",
+        "Trần Lê Hà Linh",
+        "Nguyễn Thu Hoài",
+        "Nguyễn Đức Chí"
+      ],
+      "summary": "Trong bối cảnh xung đột địa chính trị và gián đoạn chuỗi cung ứng ngày càng gia tăng, việc nhận diện tác động của rủi ro địa chính trị đến tăng trưởng kinh tế có ý nghĩa quan trọng đối với các quốc gia Châu Á-Thái Bình Dương. Sử dụng phương pháp ước lượng PMG-ARDL, nghiên cứu này đánh giá mối quan hệ giữa rủi ro địa…",
+      "published": null,
+      "updated": "2026-07-30T04:22:51+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/983",
+      "issue": "Tập 28 Số 15 (2026)"
     },
     {
       "id": "975",
@@ -217,6 +301,21 @@ window.FS_JELB = {
       "updated": "2026-05-29T07:27:16+07:00",
       "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/941",
       "issue": "Tập 28 Số 13 (2026)"
+    },
+    {
+      "id": "927",
+      "title": "Tác động của niềm tin thương hiệu và sự ủng hộ thương hiệu tới hành vi tiêu cực mang tính trả đũa đối với thương hiệu mỹ phẩm hữu cơ của nữ khách hàng Gen Z tại Việt Nam",
+      "authors": [
+        "Tiến sĩ Trịnh Phương Ly",
+        "Lê Ngọc Hạnh",
+        "Nguyễn Hà Trang Vy",
+        "Nguyễn Thị Thùy Dương"
+      ],
+      "summary": "Bằng việc áp dụng lý thuyết cam kết- niềm tin, nghiên cứu này nhằm xem xét tác động trực tiếp của niềm tin thương hiệu và sự ủng hộ thương hiệu tới hành vi tiêu cực mang tính trả đũa (Retaliatory behavior) của khách hàng đối với thương hiệu. Nghiên cứu sử dụng phương pháp định lượng với dữ liệu được thu thập từ 249…",
+      "published": null,
+      "updated": "2026-05-29T07:27:08+07:00",
+      "link": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/927",
+      "issue": "Tập 28 Số 15 (2026)"
     },
     {
       "id": "920",
